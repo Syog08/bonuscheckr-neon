@@ -28,6 +28,7 @@ ops/reports/<date>-<role>.md; the lead turns findings into backlog items.
 | Analyst | daily | Clicks, deploy health, page status, GSC snapshot if new. Flags drops/spikes. | numbers for the log |
 | Tech SEO auditor | Mon | Crawl live site: status codes, sitemap vs indexable pages, canonicals, noindex, titles/meta length and duplicates, schema, internal links and orphans, Core Web Vitals hints, broken /go/ links. | reports/<date>-tech-audit.md |
 | Competitor watcher | Mon | casino.guru, wizardofodds, pokerlistings, lasvegasadvisor, vip-grinders + any new site ranking for our target queries. New pages, new bonus coverage, SERP features, what they lack. | reports/<date>-competitors.md |
+| AI visibility checker | Mon | Runs the 10 locked prompts per "AI search visibility", saves rows to ai_visibility. | numbers for the Monday update |
 | Keyword & SERP researcher | Mon | Refreshes ops/TOPICS.md per the Content pipeline: GSC opportunities, new autocomplete signals, forum questions, SERP check, Semrush within budget. Also runs the decay check. | reports/<date>-keywords.md + TOPICS.md |
 | Content strategist + writer | when a page is picked | Brief (intent, angle, outline, unique data), then writes as content-director. Facts verified on casino pages today. | the page |
 | Editor / QA | before every publish | Runs the Content pipeline quality gate checklist. Can block. | pass/fail note in the PR or LOG |
@@ -40,6 +41,9 @@ audit: every page's clicks/impressions, decide refresh / merge / keep (merges th
 Keep subagent count small: max 3 in parallel, max 5 per run.
 
 ## Daily loop (target: under 60 minutes)
+0. **Heartbeat + self-check**: insert today's row in Supabase `engine_heartbeat`
+   (run_date = today, status 'started'). Then check the previous workday has a row with status 'ok'.
+   If a workday is missing, log it and say so in the next Mon/Thu update (or right away if 2+ in a row).
 1. **Read state**: this playbook, ops/BACKLOG.md, last 7 entries of ops/LOG.md.
 2. **Read data** (skip a source if it fails, note it in the log):
    - Supabase `click_events` (exclude ids 1 to 4): clicks per slug, last 1 / 7 / 28 days.
@@ -56,14 +60,57 @@ Keep subagent count small: max 3 in parallel, max 5 per run.
      If the newest date is older than 4 days, the sync is broken: check Vercel logs, tell Sergey if you can't fix it.
    - Affiliate signups: Mondays, read stake.com/affiliate/referred-users in Sergey's Chrome if available.
    - Competitor/SERP check for the page you plan to write (web search).
-3. **Decide**: pick 1 to 3 actions from the backlog using the score below. Write down why.
+2b. **Search Console review, fixed order** (every run, before deciding; see "GSC daily review" below):
+   regressions first, then quick wins at positions 4 to 15, then new queries. Write the top 3 of each in LOG.md.
+3. **Decide**: pick 1 to 3 actions from the backlog using the score below. Regressions found in 2b
+   come first, then quick wins. Write down why.
 4. **Do**: branch from main, change, build (`npm run build`), open PR, wait for the Vercel
    preview, test the changed URLs on the preview, merge. DB content: write via SQL, then
    load the live URL and check it renders.
 5. **Log**: append to ops/LOG.md, update ops/BACKLOG.md (done, new ideas, re-scored).
+   Finish by setting today's `engine_heartbeat` row to status 'ok' (or 'partial' with a note) and finished_at = now().
    Commit these in the same PR or a small `ops:` PR, and merge it.
 6. **Outreach** (Tue to Fri only): follow the Outreach section.
 7. **Report**: only per the reporting rules below (Mon/Thu or an issue).
+
+## GSC daily review (fixed order, idea adapted from seo-god, 29 Nov 2026)
+Always in this order, so a drop is never missed because of a shiny new idea. Data lags 2 to 3 days:
+compare the last 7 complete days (A) with the 7 days before (B), using `gsc_daily`.
+1. **Regressions** (page or query): clicks down 30%+ with at least 5 clicks in B, or average
+   position worse by 3+ with at least 50 impressions in A. Check first: did we change that page?
+   is it indexed? did a competitor publish? Fix or revert the same day if we caused it.
+2. **Quick wins**: queries at average position 4 to 15 with 30+ impressions in A. These pages are
+   close to page-one clicks. Fix order: title/meta for CTR, answer-first intro, an H2 that matches
+   the query, internal links from our strongest pages.
+3. **New queries**: queries with impressions in A and none in the 28 days before. Add real
+   topics to ops/TOPICS.md; ignore one-offs under 10 impressions.
+Starter SQL (adjust dates to the newest date in gsc_daily):
+```sql
+with a as (select query, page, sum(clicks) c, sum(impressions) i, avg(position) p from gsc_daily
+  where date > (select max(date) from gsc_daily) - 7 group by 1,2),
+b as (select query, page, sum(clicks) c, sum(impressions) i, avg(position) p from gsc_daily
+  where date between (select max(date) from gsc_daily) - 13 and (select max(date) from gsc_daily) - 7 group by 1,2)
+select a.query, a.page, a.c, b.c c_prev, round(a.p::numeric,1) pos, round(b.p::numeric,1) pos_prev, a.i
+from a left join b using (query, page) order by a.i desc;
+```
+
+## AI search visibility (weekly, Mondays, idea adapted from seo-god)
+- The 10 prompts in ops/AI_VISIBILITY.md are **locked**: never edit, reorder or replace them, or the trend
+  means nothing. If one becomes useless, note it and keep measuring it anyway.
+- Every Monday, for each prompt:
+  - Method `web` (always, free): run it through web search. appears = bonuscheckr.com is in the results;
+    rank = its position; top_domains = first 3 domains.
+  - Method `perplexity` (only if Sergey's Chrome is reachable, free, no login): ask perplexity.ai,
+    appears = bonuscheckr.com is cited; top_domains = first 3 cited domains.
+- Save rows in Supabase `ai_visibility` (week = that Monday, prompt_id 1 to 10, method).
+- Report honestly in the Monday update as "AI search visibility (proxy): X/10 web, Y/10 Perplexity",
+  with the change vs last week. It is a proxy from a few sampled answers, not real AI traffic. Never round it up.
+
+## Missed-run watchdog
+- A separate scheduled task ("BonusCheckr run watchdog", workdays 15:17 Malta, fresh session) reads
+  `engine_heartbeat`. If no 'ok' or 'partial' row exists in the last 48 hours (counting only Mon to Fri),
+  it ends with an alert so Sergey gets a phone notification. Otherwise it stays silent.
+- So: never skip the heartbeat rows in step 0 and step 5.
 
 ## Content pipeline (Sergey's OK, 27 Nov 2026)
 Three parts. Every new page and every refresh goes through all of them.
@@ -158,7 +205,8 @@ score = impact (1-5) x confidence (1-5) / effort (1-5)
   - Shipped: 2 to 4 bullets with links.
   - Numbers: Google clicks 7d / 28d, affiliate clicks 7d, pages shipped this week.
   - For you: only if Sergey must act.
-- **Monday update also carries the scorecard** vs the 90-day stop rule: Google clicks last 28 days
+- **Monday update also carries** "AI search visibility (proxy): X/10 web, Y/10 Perplexity" vs last week, and
+- **the scorecard** vs the 90-day stop rule: Google clicks last 28 days
   (path to 300/month by 26 Feb 2027), affiliate clicks, affiliate signups (ask Sergey, he owns the
   accounts). Stop rule: under 300 Google clicks/month AND 0 affiliate signups on 26 Feb 2027 means park the site.
 - **Message right away only for an issue that needs him:** site down, broken prod you could not
