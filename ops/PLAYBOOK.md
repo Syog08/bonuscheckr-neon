@@ -107,10 +107,11 @@ from a left join b using (query, page) order by a.i desc;
   with the change vs last week. It is a proxy from a few sampled answers, not real AI traffic. Never round it up.
 
 ## Missed-run watchdog
-- A separate scheduled task ("BonusCheckr run watchdog", workdays 15:17 Malta, fresh session) reads
-  `engine_heartbeat`. If no 'ok' or 'partial' row exists in the last 48 hours (counting only Mon to Fri),
-  it ends with an alert so Sergey gets a phone notification. Otherwise it stays silent.
-- So: never skip the heartbeat rows in step 0 and step 5.
+- A separate scheduled task ("BonusCheckr run watchdog", workdays 15:17 Malta, its own fresh thread)
+  checks when ops/LOG.md last changed on main. If not on either of the last 2 workdays, it posts an
+  ALERT in the project. If healthy it resolves its own thread silently.
+- So: every run must end with a merged ops/LOG.md change, even on a quiet day. The heartbeat rows
+  (step 0 and 5) are for the run's own self-check.
 
 ## Content pipeline (Sergey's OK, 27 Nov 2026)
 Three parts. Every new page and every refresh goes through all of them.
