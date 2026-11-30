@@ -4,6 +4,9 @@ interface FAQ {
 }
 
 export default function FAQBlock({ items }: { items: FAQ[] }) {
+  // No FAQ items: render nothing, so we never emit an empty FAQPage schema.
+  if (!items || items.length === 0) return null;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
