@@ -30,3 +30,4 @@
 - Did: FAQBlock renders nothing when a guide has no FAQ (was empty FAQPage schema on 11 guides).
 - Team reports: ops/reports/2026-11-30-tech-audit.md, -keywords.md, -competitors.md. TOPICS.md refreshed (225 signals triaged: 64 queued, 45 covered, 116 skipped; Semrush 150 units, balance 3,790).
 - Next: rakeback guide + calculator (score 60), Wild.io review refresh (60), orphan-guide links, review meta lengths.
+- Update 30 Nov (later): Sergey signed in to Perplexity. Ran the Perplexity check: 0/10 cite bonuscheckr. Cited instead: clearcasinos.com and igaming-times.com (2 each), casino review sites. Saved in ai_visibility (method perplexity).
