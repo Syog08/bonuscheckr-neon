@@ -19,3 +19,14 @@
 - No new page: weekly cap of 4 already used (26 Nov).
 - Learned: curl to casino sites is blocked too; fact checks need the web-fetch agent or WebSearch.
 - Next: Mon 30 Nov weekly run (audit, competitors, keywords, GSC snapshot), then backlog #4 Stake analyser page.
+
+## Day 3, Mon 30 Nov 2026 (weekly run)
+- Data: GSC 7d 4 clicks / 996 impr (prev 7d 1 click); 28d 22 clicks / 4,446 impr. Newest GSC date 28 Nov.
+- Data: first real affiliate click: 29 Nov 14:44 UTC, Stake (stake-welcome-bonus), Portugal. Stake referred users 0.
+- GSC review: regressions = sticky-vs-non-sticky (420 impr, pos 26.4 to 28.0; "non sticky bonus" 24.9 to 27.6), wagering-requirements (pos 26.5 to 36.2), bcgame (12.0 to 17.8). Quick win = free-spins-vs-bonus-money (99 impr, pos 5.2, 0 clicks). New query cluster: wild.io (94 impr, pos 22.5).
+- AI visibility (proxy): web 0/10. Perplexity skipped (needs a signed-in account). Most cited: intercom.help (casino help centres), bonus.com, casinos.com.
+- Did: sticky-vs-non-sticky rewrite. New maths section separates stickiness from wagering base, shows sticky EV −$40 vs non-sticky never negative, table. Applied fact-check: Shuffle wagering is on deposit + bonus (was understated by half), Cloudbet wording, Duelbits tiers, Stake prize figures hedged, JackBit marked "as of May 2026" (now redirects to Jack.com). Date refreshed.
+- Did: free-spins-vs-bonus-money: answer-first "Quick answer" box + new title/description (PR).
+- Did: FAQBlock renders nothing when a guide has no FAQ (was empty FAQPage schema on 11 guides).
+- Team reports: ops/reports/2026-11-30-tech-audit.md, -keywords.md, -competitors.md. TOPICS.md refreshed (225 signals triaged: 64 queued, 45 covered, 116 skipped; Semrush 150 units, balance 3,790).
+- Next: rakeback guide + calculator (score 60), Wild.io review refresh (60), orphan-guide links, review meta lengths.

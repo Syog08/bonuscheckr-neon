@@ -100,7 +100,7 @@ from a left join b using (query, page) order by a.i desc;
 - Every Monday, for each prompt:
   - Method `web` (always, free): run it through web search. appears = bonuscheckr.com is in the results;
     rank = its position; top_domains = first 3 domains.
-  - Method `perplexity` (only if Sergey's Chrome is reachable, free, no login): ask perplexity.ai,
+  - Method `perplexity` (only if Sergey's Chrome is reachable AND perplexity.ai is already signed in there; on 30 Nov it asked for login, so skip and report "n/a" until Sergey signs in): ask perplexity.ai,
     appears = bonuscheckr.com is cited; top_domains = first 3 cited domains.
 - Save rows in Supabase `ai_visibility` (week = that Monday, prompt_id 1 to 10, method).
 - Report honestly in the Monday update as "AI search visibility (proxy): X/10 web, Y/10 Perplexity",
