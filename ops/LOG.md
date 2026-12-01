@@ -31,3 +31,9 @@
 - Team reports: ops/reports/2026-11-30-tech-audit.md, -keywords.md, -competitors.md. TOPICS.md refreshed (225 signals triaged: 64 queued, 45 covered, 116 skipped; Semrush 150 units, balance 3,790).
 - Next: rakeback guide + calculator (score 60), Wild.io review refresh (60), orphan-guide links, review meta lengths.
 - Update 30 Nov (later): Sergey signed in to Perplexity. Ran the Perplexity check: 0/10 cite bonuscheckr. Cited instead: clearcasinos.com and igaming-times.com (2 each), casino review sites. Saved in ai_visibility (method perplexity).
+
+## Day 4, Tue 1 Dec 2026
+- Data: GSC newest 29 Nov. Affiliate clicks 30 Nov: 2 real (Stake, BR + AR, both from home page) + 3 bots. 7d real: 3, all Stake.
+- Did: internal links (backlog #12). Added "Read next" to 6 guides that had none and extended 4. Orphans fixed: free-spins-vs-bonus-money, cashback-bonuses, good-vs-bad-bonuses now linked; wagering-requirements guide linked from 7 guides.
+- Outreach: Quora answer 2 (no link) on "What is a sticky bonus in online casinos?" (was unanswered). Quora warm-up done.
+- Next: review meta lengths (#13), Gap issues in related guides (#14), rakeback guide build.

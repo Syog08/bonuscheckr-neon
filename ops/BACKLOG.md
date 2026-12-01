@@ -15,7 +15,7 @@
 
 | 10 | New guide "What is casino rakeback" + rakeback calculator (110 + 70/mo, KD 25/12, no casino maths page in top 10) | new page | 4 | 4 | 3 | 5.3 | todo (this week) |
 | 11 | Wild.io review refresh: "wild io casino" 1,600/mo, we are pos 15 to 27; H1 with brand, current 40x terms, value per deposit tier | refresh | 4 | 3 | 2 | 6 | todo (this week) |
-| 12 | Orphan guides: link free-spins-vs-bonus-money, cashback-bonuses, good-vs-bad-bonuses from related guides; more links to wagering-requirements | links | 3 | 4 | 1 | 12 | todo |
+| 12 | Orphan guides: link free-spins-vs-bonus-money, cashback-bonuses, good-vs-bad-bonuses from related guides; more links to wagering-requirements | links | 3 | 4 | 1 | 12 | done 1 Dec (10 guides: Read next added or extended; wagering guide now linked from 7) |
 | 13 | Review meta too long on 6 of 7 reviews (titles 66 to 72, descriptions 180 to 199) | on-page | 3 | 4 | 1 | 12 | todo |
 | 14 | Related guides show expired Gap issues (noindexed) on follow-the-crowd page; exclude Gap issues in lib/guides.ts | tech | 2 | 5 | 1 | 10 | todo |
 | 15 | Home page: add canonical, OG tags, Organization/WebSite JSON-LD | tech | 2 | 4 | 1 | 8 | todo |
