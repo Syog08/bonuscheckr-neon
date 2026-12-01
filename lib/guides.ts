@@ -107,6 +107,8 @@ export async function getGuideBySlug(slug: string): Promise<Guide | null> {
       .eq("noindex", false)
       .eq("primary_topic", row.primary_topic)
       .neq("slug", slug)
+      // The Gap issues go noindex after 14 days; never link to them as related guides.
+      .not("slug", "like", "the-gap-issue-%")
       .order("publish_date", { ascending: false })
       .limit(4);
     relatedRows = (data as RelatedRow[]) || [];
