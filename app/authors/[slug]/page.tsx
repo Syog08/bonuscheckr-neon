@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAuthorById, getAllAuthorIds } from "@/lib/authors";
 
@@ -21,7 +22,7 @@ export async function generateMetadata({
 
   const url = `https://bonuscheckr.com/authors/${slug}`;
   const description = author.long_bio
-    ? author.long_bio.replace(/\n+/g, " ").slice(0, 155)
+    ? author.long_bio.replace(/\n+/g, " ").slice(0, 155).replace(/\s+\S*$/, "") + "…"
     : (author.bio ?? "");
   const title = `${author.name} — ${author.expertise} | BonusCheckr`;
 
@@ -29,8 +30,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url },
-    twitter: { card: "summary_large_image", title, description },
+    ...social(title, description, url, "profile"),
   };
 }
 

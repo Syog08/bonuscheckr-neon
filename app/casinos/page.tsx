@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllCasinoReviews } from "@/lib/casinos";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   description:
     "Honest reviews of crypto and offshore casinos. Good, fair, risky, or avoid — scored on the bonus terms that actually matter.",
   alternates: { canonical: "https://bonuscheckr.com/casinos" },
+  ...social("Casino reviews — BonusCheckr", "Honest reviews of crypto and offshore casinos. Good, fair, risky, or avoid — scored on the bonus terms that actually matter.", "https://bonuscheckr.com/casinos"),
 };
 
 const VERDICT_PILL: Record<string, { bg: string; border: string; text: string; label: string }> = {

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import TLDRCallout from "@/components/TLDRCallout";
@@ -38,17 +39,7 @@ export async function generateMetadata({
     ...(isExpiredGapIssue(guide.slug, guide.publish_date)
       ? { robots: { index: false, follow: true } }
       : {}),
-    openGraph: {
-      title: guide.meta_title,
-      description: guide.meta_description,
-      url,
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: guide.meta_title,
-      description: guide.meta_description,
-    },
+    ...social(guide.meta_title, guide.meta_description, url, "article"),
   };
 }
 

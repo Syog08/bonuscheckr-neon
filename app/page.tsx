@@ -1,16 +1,50 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import BonusAnalyser from "@/components/BonusAnalyser";
 import ValuePropCards from "@/components/ValuePropCards";
 import RealityCheck from "@/components/RealityCheck";
 import GuideTeasers from "@/components/GuideTeasers";
 
+const HOME_TITLE = "BonusCheckr — Is that casino bonus actually worth claiming?";
+const HOME_DESC =
+  "Paste casino bonus terms or drop a screenshot. Get an instant EV-based verdict before you deposit. Built for crypto casino players.";
+
 export const metadata: Metadata = {
   alternates: { canonical: "https://bonuscheckr.com/" },
+  ...social(HOME_TITLE, HOME_DESC, "https://bonuscheckr.com/"),
+};
+
+const HOME_JSONLD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://bonuscheckr.com/#organization",
+      name: "BonusCheckr",
+      url: "https://bonuscheckr.com/",
+      logo: "https://bonuscheckr.com/icon.svg",
+      image: "https://bonuscheckr.com/og-default.png",
+      description:
+        "Independent analysis of crypto casino bonus terms: wagering maths, expected value and honest verdicts.",
+      founder: { "@type": "Person", name: "Sergio T.", url: "https://bonuscheckr.com/authors/sergio-t" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bonuscheckr.com/#website",
+      name: "BonusCheckr",
+      url: "https://bonuscheckr.com/",
+      publisher: { "@id": "https://bonuscheckr.com/#organization" },
+    },
+  ],
 };
 
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSONLD) }}
+      />
       {/* Hero */}
       <section className="px-4 pt-7 pb-[18px] text-center sm:px-6 sm:pt-14 sm:pb-8">
         <div className="mx-auto max-w-[820px]">
