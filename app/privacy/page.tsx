@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import TrustPage from "@/components/TrustPage";
 
 export const metadata: Metadata = {
   title: "Privacy policy — BonusCheckr",
   description:
-    "BonusCheckr privacy policy. What data we collect, how we use it, and what we don't do. Minimal collection, no accounts, no personal data required to use the tool.",
+    "BonusCheckr privacy policy: what data we collect, how we use it, and what we never do. Minimal collection, no accounts, no personal data needed.",
   alternates: { canonical: "https://bonuscheckr.com/privacy" },
+  ...social("Privacy policy — BonusCheckr", "BonusCheckr privacy policy: what data we collect, how we use it, and what we never do. Minimal collection, no accounts, no personal data needed.", "https://bonuscheckr.com/privacy"),
 };
 
 const content = `BonusCheckr is built to be usable without an account, without sign-up, and without sharing personal data. This policy explains what we do collect, what we don't, and why.

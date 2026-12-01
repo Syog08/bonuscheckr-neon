@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import TrustPage from "@/components/TrustPage";
 
 export const metadata: Metadata = {
   title: "About BonusCheckr — independent bonus analysis for crypto casinos",
   description:
-    "BonusCheckr is an independent analysis tool for casino bonus terms. We read the small print so you don't have to. No sponsored rankings. Honest assessments including negative ones.",
+    "BonusCheckr is an independent tool that reads casino bonus terms for you. No sponsored rankings, honest verdicts, including the negative ones.",
   alternates: { canonical: "https://bonuscheckr.com/about" },
+  ...social("About BonusCheckr — independent bonus analysis for crypto casinos", "BonusCheckr is an independent tool that reads casino bonus terms for you. No sponsored rankings, honest verdicts, including the negative ones.", "https://bonuscheckr.com/about"),
 };
 
 const content = `Most casino bonuses read like they're written to be skimmed. That's on purpose — "up to 5 BTC" sounds like a promise, but the 40× wagering, the max bet cap, the game restrictions, and the seven-day expiry are what actually decide whether you see any of it.

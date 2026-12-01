@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import TrustPage from "@/components/TrustPage";
 import EmailLink from "@/components/EmailLink";
 
 export const metadata: Metadata = {
   title: "Contact BonusCheckr",
   description:
-    "Get in touch with BonusCheckr. Questions about a casino, a bonus, or a page on the site? Email us.",
+    "Contact BonusCheckr. Questions about a casino, a bonus offer, a review or a page on the site? Send us an email and we will look into it.",
   alternates: { canonical: "https://bonuscheckr.com/contact" },
+  ...social("Contact BonusCheckr", "Contact BonusCheckr. Questions about a casino, a bonus offer, a review or a page on the site? Send us an email and we will look into it.", "https://bonuscheckr.com/contact"),
 };
 
 const content = `We read every email. We reply to most within 48 hours.

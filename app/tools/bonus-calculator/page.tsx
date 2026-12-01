@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import Link from "next/link";
 
 const CHECK_GUIDES = [
@@ -16,14 +17,13 @@ import FAQBlock from "@/components/FAQBlock";
 const PAGE_URL = "https://bonuscheckr.com/tools/bonus-calculator";
 const TITLE = "Casino Bonus Calculator: Wagering, Expected Loss and Real Value";
 const DESC =
-  "Free casino bonus calculator. Enter the match, wagering, RTP and bonus type to see total wagering, expected loss and whether the bonus is worth claiming. Sticky and non-sticky.";
+  "Free casino bonus calculator. Enter match, wagering, RTP and bonus type to see total wagering, expected loss and if the bonus is worth claiming.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   alternates: { canonical: PAGE_URL },
-  openGraph: { title: TITLE, description: DESC, url: PAGE_URL, type: "website" },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESC },
+  ...social(TITLE, DESC, PAGE_URL),
 };
 
 const FAQ = [

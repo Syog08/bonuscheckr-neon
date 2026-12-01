@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllGuides } from "@/lib/guides";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Guides on casino bonus terms, wagering requirements, and how to spot a bad deal. Written for crypto and offshore casino players.",
   alternates: { canonical: "https://bonuscheckr.com/guides" },
+  ...social("Guides — BonusCheckr", "Guides on casino bonus terms, wagering requirements, and how to spot a bad deal. Written for crypto and offshore casino players.", "https://bonuscheckr.com/guides"),
 };
 
 export default async function GuidesIndexPage() {

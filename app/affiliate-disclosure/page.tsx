@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import TrustPage from "@/components/TrustPage";
 
 export const metadata: Metadata = {
   title: "Affiliate disclosure — BonusCheckr",
   description:
-    "BonusCheckr earns commission when users sign up to casinos through our links. We disclose how that works, why it doesn't affect our ratings, and what you should know before clicking.",
+    "How BonusCheckr earns commission from casino links, why it never changes our ratings, and what you should know before you click.",
   alternates: { canonical: "https://bonuscheckr.com/affiliate-disclosure" },
+  ...social("Affiliate disclosure — BonusCheckr", "How BonusCheckr earns commission from casino links, why it never changes our ratings, and what you should know before you click.", "https://bonuscheckr.com/affiliate-disclosure"),
 };
 
 const content = `BonusCheckr earns commission from some of the casinos we review. If you click a link on our site and go on to register or deposit at that casino, we may receive a referral payment. That's how we fund the analysis, the guides, and the tool.

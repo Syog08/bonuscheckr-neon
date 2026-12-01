@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { social } from "@/lib/og";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CasinoVerdictHero from "@/components/CasinoVerdictHero";
 import TermsAtGlance from "@/components/TermsAtGlance";
@@ -30,17 +31,7 @@ export async function generateMetadata({
     title: review.metaTitle,
     description: review.metaDescription,
     alternates: { canonical: url },
-    openGraph: {
-      title: review.metaTitle,
-      description: review.metaDescription,
-      url,
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: review.metaTitle,
-      description: review.metaDescription,
-    },
+    ...social(review.metaTitle, review.metaDescription, url, "article"),
   };
 }
 
