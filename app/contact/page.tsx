@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import TrustPage from "@/components/TrustPage";
+import EmailLink from "@/components/EmailLink";
 
 export const metadata: Metadata = {
   title: "Contact BonusCheckr",
@@ -8,9 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://bonuscheckr.com/contact" },
 };
 
-const content = `**Email us:** [hello@bonuscheckr.com](mailto:hello@bonuscheckr.com)
-
-We read every email. We reply to most within 48 hours.
+const content = `We read every email. We reply to most within 48 hours.
 
 ## What to email us about
 
@@ -34,6 +33,11 @@ export default function ContactPage() {
       kicker="Get in touch"
       content={content}
       breadcrumbLabel="Contact"
+      intro={
+        <p className="mb-4 text-[15px] text-fg">
+          <strong>Email us:</strong> <EmailLink user="hello" domain="bonuscheckr.com" />
+        </p>
+      }
     />
   );
 }

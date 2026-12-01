@@ -26,7 +26,7 @@ ops/reports/<date>-<role>.md; the lead turns findings into backlog items.
 | Role | Cadence | Job | Output |
 |---|---|---|---|
 | Analyst | daily | Clicks, deploy health, page status, GSC snapshot if new. Flags drops/spikes. | numbers for the log |
-| Tech SEO auditor | Mon | Crawl live site: status codes, sitemap vs indexable pages, canonicals, noindex, titles/meta length and duplicates, schema, internal links and orphans, Core Web Vitals hints, broken /go/ links. | reports/<date>-tech-audit.md |
+| Tech SEO auditor | Mon | Crawl live site: status codes, sitemap vs indexable pages, canonicals, noindex, titles/meta length and duplicates, schema, internal links and orphans, Core Web Vitals hints, broken /go/ links. Also reads the weekly Ahrefs Site Audit email in Sergey's Gmail (search `from:sa@ahrefs.com Bonuscheckr newer_than:8d`, read only, never reply or change mail): health score, errors, new issues. Expected and fine: 13 noindex,follow pages (12 expired Gap issues + /predictions), 7 reviews with nofollow internal /go/ affiliate links. Anything else new gets a backlog row. Ahrefs API site-audit is not on our plan, and the Ahrefs dashboard needs Sergey's login. | reports/<date>-tech-audit.md |
 | Competitor watcher | Mon | casino.guru, wizardofodds, pokerlistings, lasvegasadvisor, vip-grinders + any new site ranking for our target queries. New pages, new bonus coverage, SERP features, what they lack. | reports/<date>-competitors.md |
 | AI visibility checker | Mon | Runs the 10 locked prompts per "AI search visibility", saves rows to ai_visibility. | numbers for the Monday update |
 | Keyword & SERP researcher | Mon | Refreshes ops/TOPICS.md per the Content pipeline: GSC opportunities, new autocomplete signals, forum questions, SERP check, Semrush within budget. Also runs the decay check. | reports/<date>-keywords.md + TOPICS.md |
@@ -220,3 +220,8 @@ score = impact (1-5) x confidence (1-5) / effort (1-5)
 - Competitors: casino.guru, wizardofodds, pokerlistings, lasvegasadvisor, vip-grinders.
   Our gap: per-casino crypto bonus analyser pages and deep bonus mechanics.
 - Vercel custom events need Pro, so don't rely on track().
+
+## IndexNow (added 1 Dec 2026)
+- /api/indexnow (Vercel cron 05:15 UTC daily) sends every sitemap URL with lastmod in the last 26 hours to api.indexnow.org (Bing, Yandex and others; Google ignores IndexNow). Key file: /73b616d72efaee92c8784a2a9a85f5dc.txt.
+- So any DB content update (last_updated = now()) is pinged the next morning automatically. Always set last_updated when you change a page.
+

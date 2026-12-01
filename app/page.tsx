@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
 import BonusAnalyser from "@/components/BonusAnalyser";
 import ValuePropCards from "@/components/ValuePropCards";
 import RealityCheck from "@/components/RealityCheck";
 import GuideTeasers from "@/components/GuideTeasers";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://bonuscheckr.com/" },
+};
 
 export default function HomePage() {
   return (

@@ -7,6 +7,7 @@ interface TrustPageProps {
   updated?: string;
   content: string;
   breadcrumbLabel: string;
+  intro?: React.ReactNode;
 }
 
 export default function TrustPage({
@@ -15,6 +16,7 @@ export default function TrustPage({
   updated,
   content,
   breadcrumbLabel,
+  intro,
 }: TrustPageProps) {
   return (
     <>
@@ -42,6 +44,7 @@ export default function TrustPage({
           {updated && (
             <div className="mb-7 text-[12px] text-fg-dim">{updated}</div>
           )}
+          {intro}
           <MarkdownRenderer content={content} />
         </div>
       </article>
