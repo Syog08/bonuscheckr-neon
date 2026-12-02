@@ -109,6 +109,14 @@ export default function BonusCalculatorPage() {
                 </Link>
                 .
               </li>
+              <li>
+                Playing with <strong className="text-fg">rakeback</strong>? It pays back part of the house edge on the
+                same turnover. Work it out with the{" "}
+                <Link href="/tools/rakeback-calculator" className="text-accent hover:underline">
+                  rakeback calculator
+                </Link>
+                .
+              </li>
             </ul>
           </section>
 
