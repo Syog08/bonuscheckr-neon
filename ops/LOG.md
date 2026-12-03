@@ -47,3 +47,9 @@
 - Outreach skipped: Sergey's Chrome is logged out of Bitcointalk ("Welcome, Guest"). Per rules, no retry; told Sergey. Good thread for when it is back: topic=5600912 "What your rakeback really tells you" (86 replies).
 - Next: Wild.io review refresh (#11), calculator upgrade (#16).
 - Update 2 Dec 13:10 UTC: Sergey logged back in to Bitcointalk. Posted warm-up reply 2 of 3 (no link) in topic 5600912 "What your rakeback really tells you": rate-of-what table, VIP tier trap, wagering on rakeback.
+
+## Day 6, Thu 3 Dec 2026
+- Data: GSC newest 30 Nov. 7d 4 clicks / 1,128 impr (prev 7d 780 impr, +45%); 28d 19 clicks. Affiliate clicks 7d: 17 logged, only 3 with a referrer. The no-referrer clicks hit old short slugs (bcgame, stake, cloudbet) and look like bots. Added backlog #21 to flag them.
+- Did: Wild.io review refresh (backlog #11, topic #3). All facts checked today on wild.io (welcome package, bonus terms, help centre, VIP club). Changes: Anjouan licence (ALSI-202504044-FI2, Stack Gaming Ltd), tiered first deposit 100/110/120%, 40x bonus only with deposit locked, 7 days, max bet 5 USDT, free spins 2 days + 40x in 7 days, table/live 0%, sportsbook blocked while bonus active, VIP rakeback 1 to 10% and cashback 5 to 20%. New "What Each First-Deposit Tier Is Worth" table ($50 to $1,000), new FAQ on owner/licence, link to rakeback calculator, terms/pros/cons/FAQ fields rebuilt, last reviewed 3 Dec. Live page still on the cached version at 09:15 UTC (ISR, refreshes within 1h).
+- Outreach: Casinomeister shows a Cloudflare "verify you are human" check. Per rules, did not click it. Fell back to Quora (2nd this week): answer 3 on "How does instant rakeback work in online casinos?" with one link to the rakeback calculator (first linked post).
+- Next: Fri Bitcointalk 3/3 (no link). Mon weekly run. Backlog: #16 calculator upgrade, #4 Stake analyser page, Wild.io withdrawal section (#22).
