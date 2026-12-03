@@ -15,5 +15,5 @@ Rules live in ops/PLAYBOOK.md ("Outreach"). One row per post. Newest at the bott
 |---|---|---|---|
 | Bitcointalk | bonuscheckr | active, Newbie (Sergey logged back in 2 Dec) | 2 of 3 |
 | Quora | Bonuscheckr | active, credential set | 3 done (answer 3 had the first link; next link earliest answer 6) |
-| Casinomeister | BonusCheckr | approved 27 Nov 2026. Privacy locked (no online status, no birthday, identities members only, country anonymous). Disclosure in profile: Occupation "I run BonusCheckr...", Webmastered websites bonuscheckr.com. Signature not allowed yet for new members: disclose in posts when relevant. | 0 of 3. 3 Dec: Cloudflare human check in Chrome, not clicked; Sergey to open the forum once |
+| Casinomeister | BonusCheckr | approved 27 Nov 2026. Privacy locked (no online status, no birthday, identities members only, country anonymous). Disclosure in profile: Occupation "I run BonusCheckr...", Webmastered websites bonuscheckr.com. Signature not allowed yet for new members: disclose in posts when relevant. | 0 of 3. Sergey cleared the Cloudflare check 3 Dec, logged in. NEXT: first post Fri 4 Dec (replaces Bitcointalk that day); Bitcointalk 3/3 moves to Wed 9 Dec |
 | Reddit | n/a | blocked for Claude | n/a |
