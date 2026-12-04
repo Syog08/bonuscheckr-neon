@@ -21,8 +21,8 @@
 | 15 | Home page: add canonical, OG tags, Organization/WebSite JSON-LD | tech | 2 | 4 | 1 | 8 | done 1 Dec |
 | 16 | Calculator upgrade: expected loss + net bonus value + sticky/non-sticky (competitor gap: no tool shows value) | tool | 5 | 3 | 3 | 5 | todo |
 | 17 | Empty FAQ block / empty FAQPage schema on 11 guides | tech | 2 | 5 | 1 | 10 | done 30 Nov |
-| 18 | Flag no-referrer /go/ clicks on old short slugs as likely bots (is_bot), so affiliate click numbers are real | tech | 2 | 5 | 1 | 10 | todo |
-| 19 | Wild.io review: add a withdrawals section (methods, limits, speed, KYC), verified on wild.io | refresh | 3 | 3 | 2 | 5 | todo |
+| 18 | Flag no-referrer /go/ clicks on old short slugs as likely bots (is_bot), so affiliate click numbers are real | tech | 2 | 5 | 1 | 10 | done 4 Dec (PR #49) |
+| 19 | Wild.io review: add a withdrawals section (methods, limits, speed, KYC), verified on wild.io | refresh | 3 | 3 | 2 | 5 | done 4 Dec |
 
 Week of 30 Nov: 1 of 4 new pages used (rakeback calculator, 2 Dec).
 

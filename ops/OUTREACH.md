@@ -9,11 +9,12 @@ Rules live in ops/PLAYBOOK.md ("Outreach"). One row per post. Newest at the bott
 | 2026-12-01 | Quora | https://www.quora.com/What-is-a-sticky-bonus-in-online-casinos/answer/Bonuscheckr | no | Sticky vs non-sticky, EV example (-$40 vs never negative), how to spot it in terms |
 | 2026-12-02 | Bitcointalk | https://bitcointalk.org/index.php?topic=5600912.msg67403314#msg67403314 | no | Rakeback "rate of what" (edge vs flat turnover table), VIP tier trap maths, wagering on rakeback |
 | 2026-12-03 | Quora | https://www.quora.com/How-does-instant-rakeback-work-in-online-casinos/answer/Bonuscheckr | yes (/tools/rakeback-calculator) | Instant rakeback: formula, $10k slots example, game edge table, wagering on rakeback, edge not removed |
+| 2026-12-04 | Casinomeister | https://www.casinomeister.com/forums/threads/hello-from-a-bonus-terms-nerd-bonuscheckr.109542/ | no | Intro thread (New Members): disclosure, interest in bonus terms and confiscation causes, offer to run numbers |
 
 ## Account status
 | Platform | Account | Status | Warm-up posts done |
 |---|---|---|---|
 | Bitcointalk | bonuscheckr | active, Newbie (Sergey logged back in 2 Dec) | 2 of 3 |
 | Quora | Bonuscheckr | active, credential set | 3 done (answer 3 had the first link; next link earliest answer 6) |
-| Casinomeister | BonusCheckr | approved 27 Nov 2026. Privacy locked (no online status, no birthday, identities members only, country anonymous). Disclosure in profile: Occupation "I run BonusCheckr...", Webmastered websites bonuscheckr.com. Signature not allowed yet for new members: disclose in posts when relevant. | 0 of 3. Sergey cleared the Cloudflare check 3 Dec, logged in. NEXT: first post Fri 4 Dec (replaces Bitcointalk that day); Bitcointalk 3/3 moves to Wed 9 Dec |
+| Casinomeister | BonusCheckr | approved 27 Nov 2026. Privacy locked (no online status, no birthday, identities members only, country anonymous). Disclosure in profile: Occupation "I run BonusCheckr...", Webmastered websites bonuscheckr.com. Signature not allowed yet for new members: disclose in posts when relevant. | 1 of 3 (4 Dec intro thread). Cloudflare check passes by itself now. Bonus forum is slow: reply in Crypto Casinos or Online Casinos too. Bitcointalk 3/3 on Wed 9 Dec |
 | Reddit | n/a | blocked for Claude | n/a |
