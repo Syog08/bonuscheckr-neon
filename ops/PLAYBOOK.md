@@ -171,7 +171,7 @@ BonusCheckr, no real name, and always disclose "I run BonusCheckr". Reddit is bl
 |---|---|---|
 | Tue | Quora | 1 answer to an unanswered or weakly answered bonus question |
 | Wed | Bitcointalk (Gambling discussion) | 1 reply in an active bonus thread |
-| Thu | Casinomeister if approved, else Quora | 1 reply / answer |
+| Thu | Quora | 1 answer (Casinomeister dropped 4 Dec 2026: mods ban self-promotional names and site mentions for new members) |
 | Fri | Bitcointalk | 1 reply |
 
 Rules:
