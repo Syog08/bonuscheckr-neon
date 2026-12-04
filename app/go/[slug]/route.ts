@@ -73,7 +73,9 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
       source_page: pathOf(referer),
       referrer_host: hostOf(referer),
       country: req.headers.get("x-vercel-ip-country"),
-      is_bot: BOT_RE.test(ua),
+      // Our own CTA links send a same-origin referer, so a click with no referer is a direct hit
+      // (scanner, link checker or bot), not a player. referrer_host stays null for audits.
+      is_bot: BOT_RE.test(ua) || !referer,
     });
   } catch {
     // Never block the redirect on logging.

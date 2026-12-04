@@ -216,7 +216,7 @@ score = impact (1-5) x confidence (1-5) / effort (1-5)
 ## Known context
 - Stack: Next.js 15 on Vercel (project bonuscheckr-neon, Hobby plan), Supabase project
   zmbqmhigsnymyebeygou. SEO overrides in lib/seo-overrides.ts win over DB meta.
-- Affiliate clicks: /go/[slug] logs to click_events then redirects.
+- Affiliate clicks: /go/[slug] logs to click_events then redirects. Real clicks = not is_bot (since 4 Dec 2026 a click with no referer is marked is_bot). For rows before 4 Dec use referrer_host is not null. Stake dashboard hits matched this rule on 3 Dec (2 = 2).
 - Competitors: casino.guru, wizardofodds, pokerlistings, lasvegasadvisor, vip-grinders.
   Our gap: per-casino crypto bonus analyser pages and deep bonus mechanics.
 - Vercel custom events need Pro, so don't rely on track().
