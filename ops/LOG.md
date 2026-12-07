@@ -61,3 +61,14 @@
 - Outreach: Casinomeister warm-up 1 of 3, no link: intro thread in New Members with disclosure. The bonus forum only had old threads (latest Mar 2026), so an intro was the natural first post. https://www.casinomeister.com/forums/threads/hello-from-a-bonus-terms-nerd-bonuscheckr.109542/
 - Next: Mon 7 Dec weekly run (audit, competitors, keywords, AI visibility, Stake referrals). Backlog: #16 calculator upgrade, #4 Stake analyser page. Bitcointalk 3/3 on Wed 9 Dec.
 - Update 4 Dec 11:25 UTC: Casinomeister mods sent a DM: username and intro post count as self-promotion (corporate affiliate forum), asked for a neutral username. Sergey asked me to decide. Replied politely: rename to TermsReader, they may edit or remove the post, no promotion. Decision: Casinomeister dropped from the schedule; Thursday slot goes back to Quora.
+
+## Day 8, Mon 7 Dec 2026 (weekly run)
+- Data: heartbeat 4 Dec ok. Prod READY (#51). GSC newest 5 Dec: 7d 3 clicks / 1,392 impr (prev 7d 996, +40%); 28d 16 clicks (prev 28d 35), avg position 13.4 to 19.7, mostly hidden queries. Affiliate clicks 7d: 69 logged, 11 with a referer, about 5 plausible real (Stake x2 30 Nov, Shuffle 2 Dec, Stake 3 Dec, BC.Game 4 Dec). 6 referer clicks from /predictions on 5 Dec (4x Cloudbet within 1 minute, PL/AR/US/PL) look like bots.
+- Stake referrals (campaign J7JXsz6z): 0 referred users, 0 FTD.
+- AI visibility (proxy): web 0/10, Perplexity 0/10 (same as 30 Nov).
+- Team reports: ops/reports/2026-12-07-tech-audit.md, -competitors.md, -keywords.md. TOPICS.md refreshed (14 rows, 12 new signals triaged; Semrush not used this week).
+- Key findings: site healthy (all 200/302, sitemap complete). VIP-Grinders launched a casino rakeback calculator on 30 Nov (our gap is closing). Rakeback calculator had only 4 inlinks. 4 review titles were 66 to 69 chars because of " | BonusCheckr". Quick win: "what are free spins in casinos" (175 impr, pos 4.2). Regression: how-to-cancel pos 11.3 to 26.7.
+- Did: review meta titles trimmed in DB (removed " | BonusCheckr", dash to colon) on BC.Game, Cloudbet, Shuffle, Stake, Wild.io. All now 49 to 55 chars.
+- Did: rakeback calculator linked from 5 reviews (BC.Game, Cloudbet, Duelbits, Shuffle, Stake), one natural sentence next to the existing rakeback text, no new casino facts. Calculator inlinks 4 to 9.
+- Next: Wed 9 Dec Bitcointalk 3/3 (no link). Thu Quora. Backlog: #16 calculator upgrade (now urgent vs VIP-Grinders), #20 free-spins quick win, #4 Stake page.
+
