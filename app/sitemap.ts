@@ -18,23 +18,46 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   );
 
+  // Guides — only published, non-noindexed. Uses last_updated for lastmod,
+  // falls back to publish_date if last_updated is null.
+  const { data: guides } = await supabase
+    .from('guides')
+    .select('slug, last_updated, publish_date')
+    .eq('status', 'published')
+    .eq('noindex', false);
+
+  // Casino reviews — same filter logic. Higher priority than guides since
+  // these are the primary monetisation surface.
+  const { data: reviews } = await supabase
+    .from('casino_reviews')
+    .select('slug, last_updated, publish_date')
+    .eq('status', 'published')
+    .eq('noindex', false);
+
+  // Hub pages change when their content changes: use the newest content date, not "now",
+  // so lastmod stays honest and IndexNow only pings them after a real update.
+  const contentDates = [...(guides ?? []), ...(reviews ?? [])]
+    .map((x) => new Date(x.last_updated ?? x.publish_date).getTime())
+    .filter((t) => !Number.isNaN(t));
+  const latestContent = contentDates.length ? new Date(Math.max(...contentDates)) : new Date('2026-12-01');
+
   // Static pages — homepage first, then hub pages, then trust pages.
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${SITE_URL}/`,
-      lastModified: new Date(),
+      lastModified: latestContent,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
       url: `${SITE_URL}/guides`,
-      lastModified: new Date(),
+      lastModified: latestContent,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${SITE_URL}/casinos`,
-      lastModified: new Date(),
+      lastModified: latestContent,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
@@ -82,14 +105,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Guides — only published, non-noindexed. Uses last_updated for lastmod,
-  // falls back to publish_date if last_updated is null.
-  const { data: guides } = await supabase
-    .from('guides')
-    .select('slug, last_updated, publish_date')
-    .eq('status', 'published')
-    .eq('noindex', false);
-
   const guideRoutes: MetadataRoute.Sitemap = (guides ?? [])
     .filter((g) => !isExpiredGapIssue(g.slug, g.publish_date))
     .map((g) => ({
@@ -98,14 +113,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
-
-  // Casino reviews — same filter logic. Higher priority than guides since
-  // these are the primary monetisation surface.
-  const { data: reviews } = await supabase
-    .from('casino_reviews')
-    .select('slug, last_updated, publish_date')
-    .eq('status', 'published')
-    .eq('noindex', false);
 
   const reviewRoutes: MetadataRoute.Sitemap = (reviews ?? []).map((r) => ({
     url: `${SITE_URL}/casinos/${r.slug}`,

@@ -92,7 +92,6 @@ export default async function PredictionsPage() {
 
           {rows.map((r, i) => {
             const signal = Math.abs(r.gap_pp) >= NOISE_THRESHOLD_PP;
-            const lead = i === 0 && signal;
             const book = BOOKS[r.best_book];
             const ladder = (r.book_prices ?? [])
               .map((l: any) => `${l.price.toFixed(2)} ${BOOKS[l.book]?.name ?? l.book}`)
@@ -127,28 +126,11 @@ export default async function PredictionsPage() {
                     {r.gap_pp}
                     <span className="text-sm">pp</span>
                   </div>
+                  {/* Archive since 27 Nov 2026: odds are stale, so no affiliate buttons here. */}
                   {signal && book ? (
-                    lead ? (
-                      <a
-                        href={`/go/${r.best_book}`}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-[13px] font-medium text-emerald-400 hover:bg-emerald-500/15"
-                      >
-                        Best price at {book.name} →
-                      </a>
-                    ) : (
-                      <a
-                        href={`/go/${r.best_book}`}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        className="text-[13px] font-medium text-emerald-400 hover:text-emerald-300"
-                      >
-                        Best price at {book.name} →
-                      </a>
-                    )
+                    <div className="mt-1.5 text-xs text-zinc-500">Best price was at {book.name}</div>
                   ) : (
-                    <div className="text-xs text-zinc-600">No edge — skip</div>
+                    <div className="text-xs text-zinc-600">No edge</div>
                   )}
                 </div>
               </div>
