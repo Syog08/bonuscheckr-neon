@@ -10,11 +10,12 @@ Rules live in ops/PLAYBOOK.md ("Outreach"). One row per post. Newest at the bott
 | 2026-12-02 | Bitcointalk | https://bitcointalk.org/index.php?topic=5600912.msg67403314#msg67403314 | no | Rakeback "rate of what" (edge vs flat turnover table), VIP tier trap maths, wagering on rakeback |
 | 2026-12-03 | Quora | https://www.quora.com/How-does-instant-rakeback-work-in-online-casinos/answer/Bonuscheckr | yes (/tools/rakeback-calculator) | Instant rakeback: formula, $10k slots example, game edge table, wagering on rakeback, edge not removed |
 | 2026-12-04 | Casinomeister | https://www.casinomeister.com/forums/threads/hello-from-a-bonus-terms-nerd-bonuscheckr.109542/ | no | Intro thread (New Members): disclosure, interest in bonus terms and confiscation causes, offer to run numbers |
+| 2026-12-08 | Quora | https://www.quora.com/Are-wagering-requirements-common-for-bonuses-offered-by-online-casinos-such-as-welcome-packages-with-free-spins-or-cashbacks/answer/Bonuscheckr | no | Wagering by bonus type: match ($100 x 35x, bonus vs deposit+bonus), free spins ($9.60 winnings vs $13 expected cost), cashback 0x/1x, 3 checks |
 
 ## Account status
 | Platform | Account | Status | Warm-up posts done |
 |---|---|---|---|
 | Bitcointalk | bonuscheckr | active, Newbie (Sergey logged back in 2 Dec) | 2 of 3 |
-| Quora | Bonuscheckr | active, credential set | 3 done (answer 3 had the first link; next link earliest answer 6) |
+| Quora | Bonuscheckr | active, credential set | 4 done (answer 3 had the first link; next link earliest answer 6) |
 | Casinomeister | BonusCheckr | approved 27 Nov 2026. Privacy locked (no online status, no birthday, identities members only, country anonymous). Disclosure in profile: Occupation "I run BonusCheckr...", Webmastered websites bonuscheckr.com. Signature not allowed yet for new members: disclose in posts when relevant. | DROPPED 4 Dec. Mods (Nate, maxd) said the username and intro were self-promotional; asked for a neutral name. We replied: rename to TermsReader, post may be edited/removed, no promotion. No more Casinomeister posts. Bitcointalk 3/3 on Wed 9 Dec |
 | Reddit | n/a | blocked for Claude | n/a |

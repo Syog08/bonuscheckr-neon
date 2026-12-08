@@ -72,3 +72,11 @@
 - Did: rakeback calculator linked from 5 reviews (BC.Game, Cloudbet, Duelbits, Shuffle, Stake), one natural sentence next to the existing rakeback text, no new casino facts. Calculator inlinks 4 to 9.
 - Next: Wed 9 Dec Bitcointalk 3/3 (no link). Thu Quora. Backlog: #16 calculator upgrade (now urgent vs VIP-Grinders), #20 free-spins quick win, #4 Stake page.
 
+## Day 9, Tue 8 Dec 2026
+- Data: heartbeat 7 Dec ok. GSC newest 5 Dec (no new days since Monday). Clicks last 24h: 14 logged, 1 real (Shuffle, from home page, BR).
+- GSC review: unchanged from Monday. Free-spins quick win (what are free spins in casinos, pos 4.1, 175 impr, 0 clicks): title, meta and quick answer were already done 30 Nov to 1 Dec, so no new edit; recheck 14 Dec with fresh data.
+- Did: backlog #23 and #25 (PR #53). /predictions archive no longer has /go/ affiliate buttons (they used noreferrer and drew bot clicks), now plain text. Sitemap: home, /guides and /casinos lastmod = newest content date instead of "now". Checked on preview: sitemap shows 7 Dec for hubs, /predictions 200 with 0 /go/ links.
+- Did: set last_updated 7 Dec on the 5 reviews edited yesterday (rakeback links), so IndexNow picks them up.
+- Outreach: Quora answer 4 (no link) on an unanswered question about wagering on welcome packages, free spins and cashback.
+- Next: Wed Bitcointalk 3/3 (no link). Backlog: #21 calculator presets, #24 review H1s, #26 how-to-cancel.
+
