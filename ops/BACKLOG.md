@@ -23,12 +23,12 @@
 | 17 | Empty FAQ block / empty FAQPage schema on 11 guides | tech | 2 | 5 | 1 | 10 | done 30 Nov |
 | 18 | Flag no-referrer /go/ clicks on old short slugs as likely bots (is_bot), so affiliate click numbers are real | tech | 2 | 5 | 1 | 10 | done 4 Dec (PR #49) |
 | 19 | Wild.io review: add a withdrawals section (methods, limits, speed, KYC), verified on wild.io | refresh | 3 | 3 | 2 | 5 | done 4 Dec |
-| 20 | Free-spins quick win: "what are free spins in casinos" 175 impr at pos 4.2, 0 clicks. Answer-first box + title match on the free-spins guide | CTR fix | 3 | 4 | 1 | 12 | todo |
+| 20 | Free-spins quick win: "what are free spins in casinos" 175 impr at pos 4.2, 0 clicks. Answer-first box + title match on the free-spins guide | CTR fix | 3 | 4 | 1 | 12 | already done 30 Nov to 1 Dec (title, meta, quick answer); recheck 14 Dec |
 | 21 | Rakeback calculator: casino presets (Stake, BC.Game, Cloudbet, Shuffle, Wild.io) + bonus+rakeback EV. VIP-Grinders launched a rival calculator 30 Nov | tool | 4 | 3 | 2 | 6 | todo |
 | 22 | Rakeback calculator inlinks (only 4) and review meta titles over 60 (" | BonusCheckr") | links/on-page | 2 | 5 | 1 | 10 | done 7 Dec (5 review links, 5 titles trimmed) |
-| 23 | Remove /go/ affiliate buttons from the stale /predictions archive (bot clicks, old odds); also Rollbit link there is untagged | tech | 2 | 4 | 1 | 8 | todo |
+| 23 | Remove /go/ affiliate buttons from the stale /predictions archive (bot clicks, old odds); also Rollbit link there is untagged | tech | 2 | 4 | 1 | 8 | done 8 Dec (PR #53) |
 | 24 | Review H1s are verdict sentences; put the brand + "bonus review" in H1, keep verdict as subtitle | on-page | 3 | 3 | 1 | 9 | todo |
-| 25 | Sitemap lastmod is always "now"; use real updated dates | tech | 2 | 4 | 1 | 8 | todo |
+| 25 | Sitemap lastmod is always "now"; use real updated dates | tech | 2 | 4 | 1 | 8 | done 8 Dec (PR #53) |
 | 26 | how-to-cancel guide regression (pos 11.3 to 26.7): check intent and freshness | refresh | 3 | 3 | 2 | 4.5 | todo |
 
 Week of 7 Dec: 0 of 4 new pages used.
