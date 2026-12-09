@@ -80,3 +80,10 @@
 - Outreach: Quora answer 4 (no link) on an unanswered question about wagering on welcome packages, free spins and cashback.
 - Next: Wed Bitcointalk 3/3 (no link). Backlog: #21 calculator presets, #24 review H1s, #26 how-to-cancel.
 
+## Day 10, Wed 9 Dec 2026
+- Data: heartbeat 8 Dec ok. GSC newest 6 Dec: 7d 3 clicks / 1,373 impr; 28d 15. Clicks last 24h: 11 logged, 7 with a referer, all from the home page. Suspicious: 3x Stake from BR, HK, GH within 1 minute (17:41 UTC) and 2x Duelbits from FI and PT 26s apart (04:54 UTC). Same burst pattern as the /predictions bots on 5 Dec, so a referer alone is not proof of a real user. Added backlog #27.
+- GSC review (A = 30 Nov to 6 Dec vs B): no regressions by the rule (bonus-abuse-voided-winnings pos 25.3 to 40.9 but only 27 impr). Improving: sticky-vs-non-sticky 28.9 to 23.5, BC.Game 17.8 to 10.1, how-to-cancel 30.2 to 25.1, wagering guide 36.7 to 27.3. Quick win still free-spins (pos 5.6, 170 impr, 0 clicks), recheck 14 Dec.
+- Did: backlog #24 (PR #55). Review H1 is now "{Casino} Bonus Review" (old name line, same look); the verdict sentence is a styled paragraph. Checked on preview: Stake review 200, one H1 "Stake Bonus Review".
+- Outreach skipped: Sergey's Chrome is logged out of Bitcointalk again ("Welcome, Guest"). Per rules, no retry; told Sergey.
+- Next: Thu Quora. Bitcointalk 3/3 when Sergey logs in (Fri slot). Backlog: #21 calculator presets, #27 burst-click filter, #26 how-to-cancel.
+

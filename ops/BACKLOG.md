@@ -27,10 +27,11 @@
 | 21 | Rakeback calculator: casino presets (Stake, BC.Game, Cloudbet, Shuffle, Wild.io) + bonus+rakeback EV. VIP-Grinders launched a rival calculator 30 Nov | tool | 4 | 3 | 2 | 6 | todo |
 | 22 | Rakeback calculator inlinks (only 4) and review meta titles over 60 (" | BonusCheckr") | links/on-page | 2 | 5 | 1 | 10 | done 7 Dec (5 review links, 5 titles trimmed) |
 | 23 | Remove /go/ affiliate buttons from the stale /predictions archive (bot clicks, old odds); also Rollbit link there is untagged | tech | 2 | 4 | 1 | 8 | done 8 Dec (PR #53) |
-| 24 | Review H1s are verdict sentences; put the brand + "bonus review" in H1, keep verdict as subtitle | on-page | 3 | 3 | 1 | 9 | todo |
+| 24 | Review H1s are verdict sentences; put the brand + "bonus review" in H1, keep verdict as subtitle | on-page | 3 | 3 | 1 | 9 | done 9 Dec (PR #55) |
 | 25 | Sitemap lastmod is always "now"; use real updated dates | tech | 2 | 4 | 1 | 8 | done 8 Dec (PR #53) |
 | 26 | how-to-cancel guide regression (pos 11.3 to 26.7): check intent and freshness | refresh | 3 | 3 | 2 | 4.5 | todo |
 
+| 27 | Burst clicks with a referer (3+ clicks on /go/ within 60s from different countries) still look like bots. Flag them in reporting (SQL rule) or mark is_bot in /go/ | tech | 2 | 4 | 1 | 8 | todo |
 Week of 7 Dec: 0 of 4 new pages used.
 Week of 30 Nov: 1 of 4 new pages used (rakeback calculator, 2 Dec).
 
