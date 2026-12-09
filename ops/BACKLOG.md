@@ -29,8 +29,9 @@
 | 23 | Remove /go/ affiliate buttons from the stale /predictions archive (bot clicks, old odds); also Rollbit link there is untagged | tech | 2 | 4 | 1 | 8 | done 8 Dec (PR #53) |
 | 24 | Review H1s are verdict sentences; put the brand + "bonus review" in H1, keep verdict as subtitle | on-page | 3 | 3 | 1 | 9 | done 9 Dec (PR #55) |
 | 25 | Sitemap lastmod is always "now"; use real updated dates | tech | 2 | 4 | 1 | 8 | done 8 Dec (PR #53) |
-| 26 | how-to-cancel guide regression (pos 11.3 to 26.7): check intent and freshness | refresh | 3 | 3 | 2 | 4.5 | todo |
+| 26 | how-to-cancel guide regression (pos 11.3 to 26.7): check intent and freshness | refresh | 3 | 3 | 2 | 4.5 | done 9 Dec: cause = Google Nov 2026 core update (10 to 24 Nov), site-wide pos 13 to 22. Added quick answer, 5-casino forfeit table from live terms, FAQ; fixed wrong Shuffle/Wild.io facts in reviews + sticky guide (supabase/content/2026-12-09-core-update-fixes.sql). Recheck GSC 23 Dec |
 
+| 28 | Fact-consistency sweep: compare every guide's casino claims with the review terms_data (Shuffle, Wild.io, Duelbits contradictions found 9 Dec) | quality | 4 | 4 | 2 | 8 | todo |
 | 27 | Burst clicks with a referer (3+ clicks on /go/ within 60s from different countries) still look like bots. Flag them in reporting (SQL rule) or mark is_bot in /go/ | tech | 2 | 4 | 1 | 8 | todo |
 Week of 7 Dec: 0 of 4 new pages used.
 Week of 30 Nov: 1 of 4 new pages used (rakeback calculator, 2 Dec).
