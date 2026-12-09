@@ -58,9 +58,10 @@ export default function CasinoVerdictHero(props: VerdictHeroProps) {
           <div className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-fg-dim">
             Casino review
           </div>
-          <div className="text-[17px] font-bold tracking-tight text-fg sm:text-[18px]">
-            {props.casinoName}
-          </div>
+          {/* H1 carries the brand + intent; the verdict sentence below is a styled paragraph. */}
+          <h1 className="text-[17px] font-bold tracking-tight text-fg sm:text-[18px]">
+            {props.casinoName} Bonus Review
+          </h1>
         </div>
         <div
           className={`inline-flex items-center gap-[6px] rounded-full border ${style.pillBorder} ${style.pillBg} px-[10px] py-[4px] font-mono text-[11px] font-semibold uppercase tracking-[0.06em] ${style.pillText}`}
@@ -90,9 +91,9 @@ export default function CasinoVerdictHero(props: VerdictHeroProps) {
           <div className="mt-[2px] font-mono text-[10px] text-fg-dim">/ 10</div>
         </div>
         <div className="flex-1 pt-[6px]">
-          <h1 className="text-[20px] font-bold leading-[1.25] tracking-[-0.01em] text-fg sm:text-[22px]">
+          <p className="text-[20px] font-bold leading-[1.25] tracking-[-0.01em] text-fg sm:text-[22px]">
             {props.verdictTitle}
-          </h1>
+          </p>
         </div>
       </div>
 
