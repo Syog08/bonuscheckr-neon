@@ -60,6 +60,8 @@ Keep subagent count small: max 3 in parallel, max 5 per run.
      If the newest date is older than 4 days, the sync is broken: check Vercel logs, tell Sergey if you can't fix it.
    - Affiliate signups: Mondays, read stake.com/affiliate/referred-users in Sergey's Chrome if available.
    - Competitor/SERP check for the page you plan to write (web search).
+2a. **Traffic trend check** (every run, first thing after data; see "Traffic trend check" below). Site-level clicks and
+   position vs before. If an alarm fires, the diagnosis and a fix are today's first action.
 2b. **Search Console review, fixed order** (every run, before deciding; see "GSC daily review" below):
    regressions first, then quick wins at positions 4 to 15, then new queries. Write the top 3 of each in LOG.md.
 3. **Decide**: pick 1 to 3 actions from the backlog using the score below. Regressions found in 2b
@@ -72,6 +74,41 @@ Keep subagent count small: max 3 in parallel, max 5 per run.
    Commit these in the same PR or a small `ops:` PR, and merge it.
 6. **Outreach** (Tue to Fri only): follow the Outreach section.
 7. **Report**: only per the reporting rules below (Mon/Thu or an issue).
+
+## Traffic trend check (daily, Sergey's ask 9 Dec 2026)
+Why: the query-level review below misses slow slides. Clicks fell Oct 42, Nov 23, Dec 1 to 8 only 3, and
+average position slipped from about 13 to 17, while no single query crossed a threshold. The engine must catch this itself.
+Every run, from `gsc_totals` (site level) and `gsc_daily` (pages), using the newest complete date D:
+1. **Numbers for the log** (always write them): clicks and impressions for the last 7 days vs the 7 before,
+   last 28 days vs the 28 before, clicks by calendar month (last 3 months, current month so far),
+   and impression-weighted average position for the same windows (sum(position*impressions)/sum(impressions)).
+2. **Alarms** (any one fires):
+   - 28d clicks down 30% or more vs the previous 28d (and at least 10 clicks before), or
+   - 28d weighted position worse by 2 or more places, or
+   - 7d impressions down 30% or more vs the previous 7d, or
+   - a page that had 3+ clicks in the previous 28d now has 0.
+3. **Losing pages and queries** (always list the top 5 of each in the log): pages and queries with the biggest
+   loss in clicks, then in weighted position, 28d vs previous 28d (minimum 30 impressions in either window).
+   Note that most of our impressions sit in hidden (anonymised) queries, so page level is the main signal.
+4. **When an alarm fires, diagnose in this order and write the answer in the log:**
+   did we change the page (git log, DB last_updated)? Is it still indexed and 200 (live fetch, canonical,
+   noindex, sitemap)? Did Google show a SERP change (new AI Overview, new competitor page in top 5: web search the
+   main query)? Is it the whole site (all pages down = algorithm update or a technical issue) or a few pages?
+5. **Act the same day:** revert our change if we caused it; otherwise refresh the losing page (answer-first,
+   current facts, better title for the query, more internal links from our strongest pages). This counts as one of
+   the run's 1 to 3 actions and goes before any new page.
+6. **Report:** an alarm goes in the next Mon/Thu update with cause and action. Tell Sergey right away only if all
+   pages fell at once (possible penalty or technical problem) or the 7d clicks are 0 for two runs in a row
+   with impressions also down.
+Starter SQL:
+```sql
+with d as (select max(date) m from gsc_totals)
+select 'last28' w, sum(clicks) c, sum(impressions) i, round((sum(position*impressions)/nullif(sum(impressions),0))::numeric,1) pos
+  from gsc_totals, d where date > m - 28
+union all select 'prev28', sum(clicks), sum(impressions), round((sum(position*impressions)/nullif(sum(impressions),0))::numeric,1)
+  from gsc_totals, d where date between m - 55 and m - 28;
+-- pages losing: same windows on gsc_daily grouped by page, order by (prev clicks - last clicks) desc
+```
 
 ## GSC daily review (fixed order, idea adapted from seo-god, 29 Nov 2026)
 Always in this order, so a drop is never missed because of a shiny new idea. Data lags 2 to 3 days:
