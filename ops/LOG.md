@@ -86,4 +86,4 @@
 - Did: backlog #24 (PR #55). Review H1 is now "{Casino} Bonus Review" (old name line, same look); the verdict sentence is a styled paragraph. Checked on preview: Stake review 200, one H1 "Stake Bonus Review".
 - Outreach skipped: Sergey's Chrome is logged out of Bitcointalk again ("Welcome, Guest"). Per rules, no retry; told Sergey.
 - Next: Thu Quora. Bitcointalk 3/3 when Sergey logs in (Fri slot). Backlog: #21 calculator presets, #27 burst-click filter, #26 how-to-cancel.
-
+- Update 9 Dec 10:30 UTC: Sergey logged back in to Bitcointalk. Posted warm-up 3 of 3 (no link) in topic 5601983 "What's the meta behind no house edge?": zero edge = 100% rakeback, where the casino earns instead, variance maths, 3 checks. Bitcointalk warm-up done. Friday Bitcointalk slot stays (max 2 per week).
