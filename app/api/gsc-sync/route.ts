@@ -99,7 +99,22 @@ export async function GET(req: NextRequest) {
       if (error) throw new Error(`daily upsert: ${error.message}`);
     }
 
-    return NextResponse.json({ ok: true, range, totals: totalRows.length, rows: detailRows.length });
+    // Page totals (no query dimension), so clicks from anonymised queries are counted per page.
+    // Backfill 90 days the first time the table is nearly empty.
+    const { count: pageDays } = await supabase.from("gsc_pages").select("date", { count: "exact", head: true });
+    const pageRange =
+      (pageDays ?? 0) < 300 ? { startDate: iso(new Date(end.getTime() - 90 * 86400000)), endDate: iso(end) } : range;
+    const pages = await query(token, { ...pageRange, dimensions: ["date", "page"] });
+    const pageRows = pages.map((r) => ({
+      date: r.keys[0], page: r.keys[1], clicks: r.clicks, impressions: r.impressions, ctr: r.ctr,
+      position: r.position, fetched_at: new Date().toISOString(),
+    }));
+    for (let i = 0; i < pageRows.length; i += 1000) {
+      const { error } = await supabase.from("gsc_pages").upsert(pageRows.slice(i, i + 1000));
+      if (error) throw new Error(`pages upsert: ${error.message}`);
+    }
+
+    return NextResponse.json({ ok: true, range, totals: totalRows.length, rows: detailRows.length, pages: pageRows.length });
   } catch (e: any) {
     return NextResponse.json({ ok: false, error: String(e?.message || e) }, { status: 500 });
   }
