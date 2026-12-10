@@ -88,3 +88,13 @@
 - Next: Thu Quora. Bitcointalk 3/3 when Sergey logs in (Fri slot). Backlog: #21 calculator presets, #27 burst-click filter, #26 how-to-cancel.
 - Update 9 Dec 10:30 UTC: Sergey logged back in to Bitcointalk. Posted warm-up 3 of 3 (no link) in topic 5601983 "What's the meta behind no house edge?": zero edge = 100% rakeback, where the casino earns instead, variance maths, 3 checks. Bitcointalk warm-up done. Friday Bitcointalk slot stays (max 2 per week).
 - Update 9 Dec 15:55 UTC: Sergey asked that ranking and traffic diagnosis be part of the daily job. Added "Traffic trend check" to the playbook (step 2a: site-level clicks and weighted position every run, alarms, top 5 losing pages and queries, diagnosis order, same-day action). First reading: 28d clicks 15 vs 34 before (down 56%), weighted position 13.4 to 20.0, impressions 4,475 vs 5,480. Alarm fires. The root cause is being investigated in the "Get website visitor numbers, last 3 months" thread today; tomorrow's run picks up its findings and acts.
+
+## Day 11, Thu 10 Dec 2026
+- Traffic trend check (new step 2a). GSC newest 7 Dec. 7d: 3 clicks / 1,339 impr / pos 23.2 (prev 7d 4 / 1,128 / 21.7). 28d: 15 clicks / 4,455 impr / pos 20.4 (prev 28d 33 / 5,468 / 13.5). By month: Oct 42 clicks pos 12.9, Nov 23 pos 17.1, Dec 1 to 7: 3 pos 23.2. ALARM: 28d clicks down 55%, position worse by 6.9.
+- Cause (found 9 Dec in the "Fix Google ranking drop since October" thread): Google November 2026 core update (10 to 24 Nov), no site changes then. Fixes already live in PR #59 (wrong Shuffle/Wild.io facts, cancel-bonus guide with forfeit table). Recheck 23 Dec.
+- Losing pages by position, 28d vs prev (gsc_daily): Shuffle review 13.3 to 48.6, how-to-cancel 11.3 to 27.4 (fixed 9 Dec), Stake review 15.2 to 29.3, Duelbits review 10.1 to 20.7, sticky guide 20.2 to 25.1. Winner: free-spins guide 8.2 to 5.4 (401 impr).
+- Found a gap in the check: gsc_daily (query+page) drops anonymised queries, so only 2 of the 15 clicks show per page. Did: new table gsc_pages + /api/gsc-sync now stores date+page totals, 90-day backfill on the next cron (PR #60). Playbook points the losing-pages check at gsc_pages.
+- Affiliate clicks 7d: 86 logged, 24 with a referer, only 9 not in a burst (another click within 90s). Real clicks are likely under 10.
+- Outreach: Quora answer 5 (no link) on "Can online casinos cancel winnings if a player accidentally violates bonus terms?" (has 1 competitor answer).
+- Next: Fri Bitcointalk. #28 fact-consistency sweep (Stake and Duelbits reviews lost the most position), #27 burst-click filter, #21 calculator presets.
+
