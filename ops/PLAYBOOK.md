@@ -89,7 +89,9 @@ Every run, from `gsc_totals` (site level) and `gsc_daily` (pages), using the new
    - a page that had 3+ clicks in the previous 28d now has 0.
 3. **Losing pages and queries** (always list the top 5 of each in the log): pages and queries with the biggest
    loss in clicks, then in weighted position, 28d vs previous 28d (minimum 30 impressions in either window).
-   Note that most of our impressions sit in hidden (anonymised) queries, so page level is the main signal.
+   Note that most of our clicks sit in hidden (anonymised) queries, which `gsc_daily` (query+page) drops. Use
+   `gsc_pages` (date, page, clicks, impressions, position; filled by /api/gsc-sync since 10 Dec 2026) for page-level
+   losses, and `gsc_daily` only for query-level detail.
 4. **When an alarm fires, diagnose in this order and write the answer in the log:**
    did we change the page (git log, DB last_updated)? Is it still indexed and 200 (live fetch, canonical,
    noindex, sitemap)? Did Google show a SERP change (new AI Overview, new competitor page in top 5: web search the
