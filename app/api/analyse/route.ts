@@ -166,16 +166,18 @@ export async function POST(req: NextRequest) {
 
   try {
     const message = await client.messages.create({
-      // Sonnet reads nuance (base type, enforcement, rakeback) far better than Haiku.
-      // Extraction is cheap; the judgement is free (it's code). Swap to "claude-haiku-4-5" only if cost bites.
-      // Using the stable alias (not a dated snapshot) so it can't 404 on a mistyped date.
-      model: "claude-sonnet-4-5",
-      max_tokens: 1200,
+      // claude-sonnet-4-5 was retired on 2026-11-30 and every call 404'd (site analyser + Telegram bot broken).
+      // Opus 5.5 thinks by default, so: low effort (simple extraction), room in max_tokens, and read the text block, not content[0].
+      model: "claude-opus-5-5",
+      max_tokens: 4000,
+      output_config: { effort: "low" },
       system: EXTRACTION_PROMPT,
       messages: [{ role: "user", content: `BONUS TERMS:\n${terms}` }],
-    });
+    } as Anthropic.MessageCreateParamsNonStreaming);
 
-    const rawText = (message.content[0] as { type: string; text: string }).text;
+    const textBlock = message.content.find((b) => b.type === "text") as { type: "text"; text: string } | undefined;
+    if (!textBlock) throw new Error(`No text block in response (stop_reason: ${message.stop_reason})`);
+    const rawText = textBlock.text;
     const cleaned = rawText.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/\s*```$/g, "").trim();
     const t = JSON.parse(cleaned) as Terms;
 
