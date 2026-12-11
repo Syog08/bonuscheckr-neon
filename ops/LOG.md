@@ -98,3 +98,11 @@
 - Outreach: Quora answer 5 (no link) on "Can online casinos cancel winnings if a player accidentally violates bonus terms?" (has 1 competitor answer).
 - Next: Fri Bitcointalk. #28 fact-consistency sweep (Stake and Duelbits reviews lost the most position), #27 burst-click filter, #21 calculator presets.
 
+## Day 12, Fri 11 Dec 2026
+- Data: heartbeat 10 Dec ok. GSC newest 8 Dec. gsc_pages filled (1,239 rows, 90-day backfill worked).
+- Traffic trend check, page level from gsc_pages (since 11 Nov vs 14 Oct to 10 Nov): how-to-cancel 15 to 4 clicks (pos 7.0 to 12.3), sticky guide 6 to 0 (18.6 to 24.7, 1,582 impr), red-flags 2 to 0 (5.3 to 35.3), Stake review pos 8.9 to 20.2, Shuffle 7.4 to 42.8, Duelbits 6.5 to 18.9. Same core-update pattern as Thursday; fixes from 9 Dec live, recheck 23 Dec. Alarm still on, no new cause.
+- Affiliate clicks last 24h: 22 logged, 10 not is_bot, but 9 of those are bursts (7 casinos in 4s from US at 01:45 UTC, 2 casinos in the same second from NL at 08:38). Real: 1 (Wild.io, DK). 7d real by the new burst rule: about 11.
+- Did: backlog #27 as a reporting rule (burst SQL in PLAYBOOK Known context). Tried a DB trigger to mark bursts at insert; the Supabase migration tool asked for a confirmation nobody could give, so not applied (drafted, noted in playbook).
+- Did: #28 started. bonus-only-vs-deposit-bonus-wagering said Cloudbet and Stake apply bonus-only wagering on their match offers, but our reviews say neither has a deposit match. Rewrote that sentence to match the reviews (no new casino facts). Found: sticky guide Duelbits row is vague and conflicts with the review on min deposit; needs a duelbits.com check.
+- Outreach skipped: Sergey's Chrome is logged out of Bitcointalk again ("Welcome, Guest"), third time. Per rules, no retry; told Sergey.
+- Next: Mon 14 Dec weekly run + update; free-spins recheck; #28 Duelbits row; #21 calculator presets.

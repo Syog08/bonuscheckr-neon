@@ -17,7 +17,7 @@ Rules live in ops/PLAYBOOK.md ("Outreach"). One row per post. Newest at the bott
 ## Account status
 | Platform | Account | Status | Warm-up posts done |
 |---|---|---|---|
-| Bitcointalk | bonuscheckr | active, Newbie (logged out 9 Dec morning, Sergey logged back in 11:27 Malta) | 3 of 3 done (warm-up over; links allowed in at most 1 post in 3) |
+| Bitcointalk | bonuscheckr | LOGGED OUT 11 Dec (3rd time: 2 Dec, 9 Dec, 11 Dec). Waiting for Sergey to log in | 3 of 3 done (warm-up over; links allowed in at most 1 post in 3) |
 | Quora | Bonuscheckr | active, credential set | 5 done (answer 3 had the first link; next link allowed at answer 6) |
 | Casinomeister | BonusCheckr | approved 27 Nov 2026. Privacy locked (no online status, no birthday, identities members only, country anonymous). Disclosure in profile: Occupation "I run BonusCheckr...", Webmastered websites bonuscheckr.com. Signature not allowed yet for new members: disclose in posts when relevant. | DROPPED 4 Dec. Mods (Nate, maxd) said the username and intro were self-promotional; asked for a neutral name. We replied: rename to TermsReader, post may be edited/removed, no promotion. No more Casinomeister posts. Bitcointalk 3/3 on Wed 9 Dec |
 | Reddit | n/a | blocked for Claude | n/a |
