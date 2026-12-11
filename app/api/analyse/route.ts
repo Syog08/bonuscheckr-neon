@@ -100,7 +100,8 @@ function detectTraps(t: Terms): Trap[] {
   // Cashout cap
   if (t.maxCashout != null && t.bonusAmount != null) {
     const mult = t.maxCashout / t.bonusAmount;
-    if (mult <= 5 || t.maxCashout <= 100) {
+    // The absolute rule only for fiat-sized bonuses: "10" on a 1 BTC bonus is not a tiny cap.
+    if (mult <= 5 || (t.maxCashout <= 100 && t.bonusAmount >= 20)) {
       traps.push({ severity: "high", title: "Winnings capped", detail: `Max cashout is ${t.maxCashout} (~${mult.toFixed(1)}x the bonus). This truncates your upside no matter how well you play.` });
     }
   }
