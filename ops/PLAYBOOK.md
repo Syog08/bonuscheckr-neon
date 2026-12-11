@@ -256,6 +256,13 @@ score = impact (1-5) x confidence (1-5) / effort (1-5)
 - Stack: Next.js 15 on Vercel (project bonuscheckr-neon, Hobby plan), Supabase project
   zmbqmhigsnymyebeygou. SEO overrides in lib/seo-overrides.ts win over DB meta.
 - Affiliate clicks: /go/[slug] logs to click_events then redirects. Real clicks = not is_bot (since 4 Dec 2026 a click with no referer is marked is_bot). For rows before 4 Dec use referrer_host is not null. Stake dashboard hits matched this rule on 3 Dec (2 = 2).
+- Burst rule (backlog #27, 11 Dec 2026): bots also click with a bonuscheckr.com referer, in bursts (e.g. 7 casinos in 4s from US on 11 Dec 01:45 UTC). In every report count a not-is_bot click as real only if fewer than 2 other referer clicks fall within 60s of it AND no click on a different casino falls within 5s:
+  ```sql
+  select count(*) real_clicks from click_events e where e.id > 4 and not e.is_bot and e.created_at > now() - interval '7 days'
+    and (select count(*) from click_events o where o.referrer_host is not null and o.id <> e.id and o.created_at between e.created_at - interval '60 seconds' and e.created_at + interval '60 seconds') < 2
+    and not exists (select 1 from click_events o where o.referrer_host is not null and o.id <> e.id and o.review_slug is distinct from e.review_slug and o.created_at between e.created_at - interval '5 seconds' and e.created_at + interval '5 seconds');
+  ```
+  A DB trigger that marks these is_bot at insert (migration click_events_burst_filter, adds column bot_reason) is drafted but not applied: the Supabase migration tool asked for confirmation on 11 Dec. Apply it when a person is present to approve.
 - Competitors: casino.guru, wizardofodds, pokerlistings, lasvegasadvisor, vip-grinders.
   Our gap: per-casino crypto bonus analyser pages and deep bonus mechanics.
 - Vercel custom events need Pro, so don't rely on track().

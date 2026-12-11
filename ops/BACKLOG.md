@@ -31,8 +31,8 @@
 | 25 | Sitemap lastmod is always "now"; use real updated dates | tech | 2 | 4 | 1 | 8 | done 8 Dec (PR #53) |
 | 26 | how-to-cancel guide regression (pos 11.3 to 26.7): check intent and freshness | refresh | 3 | 3 | 2 | 4.5 | done 9 Dec: cause = Google Nov 2026 core update (10 to 24 Nov), site-wide pos 13 to 22. Added quick answer, 5-casino forfeit table from live terms, FAQ; fixed wrong Shuffle/Wild.io facts in reviews + sticky guide (supabase/content/2026-12-09-core-update-fixes.sql). Recheck GSC 23 Dec |
 
-| 28 | Fact-consistency sweep: compare every guide's casino claims with the review terms_data (Shuffle, Wild.io, Duelbits contradictions found 9 Dec) | quality | 4 | 4 | 2 | 8 | todo, next (Stake 15 to 29 and Duelbits 10 to 21 lost the most position) |
-| 27 | Burst clicks with a referer (3+ clicks on /go/ within 60s from different countries) still look like bots. Flag them in reporting (SQL rule) or mark is_bot in /go/ | tech | 2 | 4 | 1 | 8 | todo |
+| 28 | Fact-consistency sweep: compare every guide's casino claims with the review terms_data (Shuffle, Wild.io, Duelbits contradictions found 9 Dec) | quality | 4 | 4 | 2 | 8 | in progress. 11 Dec: bonus-only-vs-deposit guide no longer claims Stake/Cloudbet apply bonus-only wagering on a match (they have no match). Open: sticky guide Duelbits row says "paid as cash in past versions (check live terms)" and min deposit $20 vs review "no minimum": verify on duelbits.com, then fix |
+| 27 | Burst clicks with a referer (3+ clicks on /go/ within 60s from different countries) still look like bots. Flag them in reporting (SQL rule) or mark is_bot in /go/ | tech | 2 | 4 | 1 | 8 | done 11 Dec as a reporting SQL rule (PLAYBOOK Known context). DB trigger drafted, waits for a person to approve the migration |
 | 29 | Page-level GSC data: gsc_daily drops anonymised queries; store date+page totals | tech | 3 | 5 | 1 | 15 | done 10 Dec (PR #60, table gsc_pages) |
 Week of 7 Dec: 0 of 4 new pages used.
 Week of 30 Nov: 1 of 4 new pages used (rakeback calculator, 2 Dec).
