@@ -1,0 +1,33 @@
+# Telegram engine (channel t.me/BonusCheckr, bot @BonusCheckrBot)
+
+Separate from the SEO growth engine. Runs workdays 11:00 Malta as its own scheduled task.
+Skills: telegram-igaming-lead (strategy, Monday review), telegram-channel-publisher (posts),
+telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
+
+## Standing rules (Sergey, 11 Dec 2026)
+- Posts publish WITHOUT Sergey's approval. telegram-content-reviewer is the gate.
+- No affiliate links in Telegram until Sergey joins programs (trigger: ~300 subs or 100 analyses/week).
+- No spend. Never use PMI / PartnerMatrix data.
+- No daily messages to Sergey. Short notes go into the Mon/Thu update. Ping only for issues that need him.
+
+## Plumbing (PR: Telegram engine)
+| Piece | Where |
+|---|---|
+| Bot webhook | /api/telegram/webhook (needs Vercel env TELEGRAM_BOT_TOKEN, set by Sergey) |
+| Dry run of a bot reply | /api/telegram/preview?text=... |
+| Health + webhook wiring | cron /api/telegram/health 05:30 UTC daily -> Supabase tg_health |
+| Publish queue | Supabase tg_posts (status approved, publish_after) -> cron /api/telegram/publish 10:30 UTC |
+| Bonus page watcher | Supabase bonus_sources -> cron /api/telegram/bonus-watch Mon 04:00 UTC -> bonus_snapshots (changed=true) |
+| Bot analytics | Supabase tg_events (start + param, analyse, not_bonus, button, help, latest) |
+
+## Daily run (workdays)
+1. Health: read latest tg_health. analyser_ok false, or no row in 26h: fix it (telegram-bot-owner). If users were affected over a day, tell Sergey.
+2. Sources: if bonus_sources has under 25 active rows, add verified promo/terms URLs (open each in Chrome first).
+3. Pick today's topic (publisher skill). Monday: start from bonus_snapshots changed=true.
+4. Write the post (publisher template, start param p_<casino>_<yyyymmdd>, no affiliate links).
+5. Review as a separate pass (content-reviewer skill). FIX max 2 rounds. REJECT = skip today.
+6. Insert into tg_posts: status approved (or rejected with review_note), publish_after = now.
+7. Log one line below (date, topic, review result).
+8. Monday and Thursday: 3 lines of Telegram numbers for the twice-weekly update (lead skill review).
+
+## Log

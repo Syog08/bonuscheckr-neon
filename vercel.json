@@ -11,6 +11,18 @@
     {
       "path": "/api/indexnow",
       "schedule": "15 5 * * *"
+    },
+    {
+      "path": "/api/telegram/health",
+      "schedule": "30 5 * * *"
+    },
+    {
+      "path": "/api/telegram/publish",
+      "schedule": "30 10 * * *"
+    },
+    {
+      "path": "/api/telegram/bonus-watch",
+      "schedule": "0 4 * * 1"
     }
   ]
 }

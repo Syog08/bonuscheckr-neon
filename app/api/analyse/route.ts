@@ -26,6 +26,7 @@ const EXTRACTION_PROMPT = `You are a casino bonus terms extractor. Read the bonu
   "wageringMultiplier": number | null,   // e.g. 35 for "35x"
   "wageringBase": "bonus" | "deposit_plus_bonus" | null,
   "maxCashout": number | null,           // absolute max withdrawal from the bonus, if a cap exists
+  "maxCashoutMultiple": number | null,   // if the cap is relative, e.g. 10 for "max cashout 10x bonus"
   "maxBet": number | null,               // max bet allowed while bonus active
   "maxBetEnforced": true | false | null, // true only if terms say it is blocked/enforced by software
   "timeLimitDays": number | null,        // days to complete wagering
@@ -53,6 +54,7 @@ interface Terms {
   wageringMultiplier: number | null;
   wageringBase: "bonus" | "deposit_plus_bonus" | null;
   maxCashout: number | null;
+  maxCashoutMultiple?: number | null;
   maxBet: number | null;
   maxBetEnforced: boolean | null;
   timeLimitDays: number | null;
@@ -181,6 +183,14 @@ export async function POST(req: NextRequest) {
     const cleaned = rawText.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/\s*```$/g, "").trim();
     const t = JSON.parse(cleaned) as Terms;
 
+    // Relative cashout cap ("10x bonus"): turn it into an absolute cap when we know the bonus size.
+    let cashoutLabel: string | null = null;
+    if (t.maxCashout == null && t.maxCashoutMultiple != null) {
+      cashoutLabel = `${t.maxCashoutMultiple}x bonus`;
+      if (t.bonusAmount != null) t.maxCashout = t.maxCashoutMultiple * t.bonusAmount;
+    }
+    const hasCap = t.maxCashout != null || t.maxCashoutMultiple != null;
+
     // Guard: not a bonus.
     if (t.notBonusInput) {
       return NextResponse.json({
@@ -220,7 +230,7 @@ export async function POST(req: NextRequest) {
     const positives: string[] = [];
     if (evPercent != null && evPercent >= -5) positives.push("Expected value is close to break-even — unusually player-friendly");
     if (t.wageringMultiplier != null && t.wageringMultiplier <= 25) positives.push(`Low ${t.wageringMultiplier}x wagering`);
-    if (t.maxCashout == null) positives.push("No max-cashout cap on winnings");
+    if (!hasCap) positives.push("No max-cashout cap on winnings");
     if (t.wageringBase === "bonus") positives.push("Wagering is on the bonus only, not deposit + bonus");
 
     const summary = evPercent != null
@@ -232,7 +242,7 @@ export async function POST(req: NextRequest) {
       verdictType, score, confidence, summary, evPercent,
       stats: {
         wagering: { value: t.wageringMultiplier != null ? `${t.wageringMultiplier}x${t.wageringBase === "deposit_plus_bonus" ? " (D+B)" : ""}` : "N/A", label: "Wagering Requirement", severity: sev(effectiveWR >= 40) },
-        maxCashout: { value: t.maxCashout != null ? String(t.maxCashout) : "None", label: "Max Cashout", severity: sev(t.maxCashout != null && t.bonusAmount != null && t.maxCashout / t.bonusAmount <= 5) },
+        maxCashout: { value: cashoutLabel ?? (t.maxCashout != null ? String(t.maxCashout) : "None"), label: "Max Cashout", severity: sev(t.maxCashout != null && t.bonusAmount != null && t.maxCashout / t.bonusAmount <= 5) },
         maxBet: { value: t.maxBet != null ? String(t.maxBet) : "N/A", label: "Max Bet While Active", severity: sev(t.maxBetEnforced === false) },
         ev: { value: evPercent != null ? `${evPercent}` : "N/A", label: "Expected Value %", severity: sev(evPercent != null && evPercent < -15) },
       },
