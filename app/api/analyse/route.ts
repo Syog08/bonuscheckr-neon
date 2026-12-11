@@ -191,6 +191,14 @@ export async function POST(req: NextRequest) {
     }
     const hasCap = t.maxCashout != null || t.maxCashoutMultiple != null;
 
+    // Bonus size unknown (e.g. "up to 1 BTC" with mixed currencies): EV % does not depend on
+    // the size, so price it on a normalised 100-unit bonus instead of giving up on the maths.
+    if (t.bonusAmount == null && t.wageringMultiplier != null && (t.maxCashout == null || t.maxCashoutMultiple != null)) {
+      t.bonusAmount = 100;
+      if (t.depositRequired == null) t.depositRequired = 100;
+      if (t.maxCashoutMultiple != null) t.maxCashout = t.maxCashoutMultiple * 100;
+    }
+
     // Guard: not a bonus.
     if (t.notBonusInput) {
       return NextResponse.json({
