@@ -106,3 +106,4 @@
 - Did: #28 started. bonus-only-vs-deposit-bonus-wagering said Cloudbet and Stake apply bonus-only wagering on their match offers, but our reviews say neither has a deposit match. Rewrote that sentence to match the reviews (no new casino facts). Found: sticky guide Duelbits row is vague and conflicts with the review on min deposit; needs a duelbits.com check.
 - Outreach skipped: Sergey's Chrome is logged out of Bitcointalk again ("Welcome, Guest"), third time. Per rules, no retry; told Sergey.
 - Next: Mon 14 Dec weekly run + update; free-spins recheck; #28 Duelbits row; #21 calculator presets.
+- Update 11 Dec 10:20 UTC: Sergey logged back in. Posted Bitcointalk reply 4 (first link, to the bonus-abuse guide, which lost position) in topic 5602544 "Different type of bettor that frequently being ban/restricted/limit": 5 bonus-term triggers behind most "winnings voided" cases. Heartbeat set to ok.
