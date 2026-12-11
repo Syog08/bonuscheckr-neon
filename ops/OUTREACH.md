@@ -13,11 +13,12 @@ Rules live in ops/PLAYBOOK.md ("Outreach"). One row per post. Newest at the bott
 | 2026-12-08 | Quora | https://www.quora.com/Are-wagering-requirements-common-for-bonuses-offered-by-online-casinos-such-as-welcome-packages-with-free-spins-or-cashbacks/answer/Bonuscheckr | no | Wagering by bonus type: match ($100 x 35x, bonus vs deposit+bonus), free spins ($9.60 winnings vs $13 expected cost), cashback 0x/1x, 3 checks |
 | 2026-12-09 | Bitcointalk | https://bitcointalk.org/index.php?topic=5601983.msg67426606#msg67426606 | no | Zero house edge = 100% rakeback: where the casino earns instead (game scope, caps, sportsbook margin, bonus wagering), variance +/- $316 on 1,000 x $10 |
 | 2026-12-10 | Quora | https://www.quora.com/Can-online-casinos-cancel-winnings-if-a-player-accidentally-violates-bonus-terms/answer/Bonuscheckr | no | Accidental breaches (max bet, excluded games, account issues), why max bet matters (700 vs 70 spins), what to do: clause + bet IDs, regulator/ADR, cancel bonus first |
+| 2026-12-11 | Bitcointalk | https://bitcointalk.org/index.php?topic=5602544.msg67433569#msg67433569 | yes (/guides/bonus-abuse-voided-winnings) | Players who get banned: 5 bonus-term triggers (max bet, restricted games, low-risk betting, deposit-clear-withdraw, linked accounts) |
 
 ## Account status
 | Platform | Account | Status | Warm-up posts done |
 |---|---|---|---|
-| Bitcointalk | bonuscheckr | LOGGED OUT 11 Dec (3rd time: 2 Dec, 9 Dec, 11 Dec). Waiting for Sergey to log in | 3 of 3 done (warm-up over; links allowed in at most 1 post in 3) |
+| Bitcointalk | bonuscheckr | active, Newbie (logged out 2, 9 and 11 Dec; Sergey logged back in 11 Dec 11:12 Malta) | 3 of 3 done. Post 4 (11 Dec) had the first link, so next link earliest post 7 |
 | Quora | Bonuscheckr | active, credential set | 5 done (answer 3 had the first link; next link allowed at answer 6) |
 | Casinomeister | BonusCheckr | approved 27 Nov 2026. Privacy locked (no online status, no birthday, identities members only, country anonymous). Disclosure in profile: Occupation "I run BonusCheckr...", Webmastered websites bonuscheckr.com. Signature not allowed yet for new members: disclose in posts when relevant. | DROPPED 4 Dec. Mods (Nate, maxd) said the username and intro were self-promotional; asked for a neutral name. We replied: rename to TermsReader, post may be edited/removed, no promotion. No more Casinomeister posts. Bitcointalk 3/3 on Wed 9 Dec |
 | Reddit | n/a | blocked for Claude | n/a |
