@@ -23,8 +23,19 @@ Sources: GSC = Search Console (gsc_daily; 7d = 29 Nov to 5 Dec, 28d = 8 Nov to 5
 | 13 | "what is rakeback" (casino), "rakeback calculator", "how is rakeback calculated", "rakeback vs lossback" | new tool page | SR "what is rakeback" 110 KD 25, "rakeback calculator" 70 KD 12; no GSC impressions yet for the new page | 4 | 3 | 5 | 60 | done 2 Dec: /tools/rakeback-calculator (old #2 + #7) |
 | 14 | "wild.io casino / wild io / review / bonus / withdrawal" | refresh: /casinos/wildio-welcome-package | GSC 7d 66 impr (was 94), pos 21.5; "wild io casino" pos 9.7; daily impr fell from ~15 to ~4 since 2 Dec (watch) | 3 | 5 | 4 | 60 | done 3 Dec (terms, tier table, licence) + 4 Dec (withdrawals section). Watch impressions, re-check 14 Dec |
 
+## Data-led pages (from our own bonus data; rules in PLAYBOOK "Bonus data")
+Build only when the data gate is met. These do not need Semrush demand to be worth it: they earn links and AI citations.
+| Page | Data gate | Status |
+|---|---|---|
+| /bonus-changes weekly tracker | 5+ published bonus_notes from 3+ casinos in 14 days | live 12 Dec 2026 (7 notes, 5 casinos) |
+| "Average wagering at crypto casinos (2027 data)" | T&C-confirmed wagering for 15+ casinos | waiting: wagering mostly empty, needs terms sources |
+| "Crypto casinos that cap bonus winnings" (max cashout table) | T&C-confirmed max_cashout for 15+ casinos | waiting |
+| "Lowest wagering crypto casino bonuses" comparison | wagering + time_limit for 15+ casinos | waiting |
+| "Crypto casino Christmas / advent promos compared" (seasonal) | 5+ casinos with advent or xmas promos in bonus_notes | possible now (Duelbits, Shuffle, BC.Game, Winz, BitStarz seen 1 to 12 Dec); decide by 15 Dec or skip |
+
 ## Signals to check next
 - `topic_signals`: 12 new rows triaged 7 Dec (1 queued, 1 covered, 10 skip). Totals: 65 queued, 46 covered, 126 skip. Next fill Monday 14 Dec 04:45 UTC.
 - Forum/Quora questions: add question URLs here during outreach.
+- Bonus data: casinos with many Telegram promos or a changed promo page are refresh candidates for their review (and new review candidates if we have none).
 - Semrush: not reachable this week (no Semrush tool in the session). Volumes for #7, #8, #9 not checked yet.
 - Watch: Wild.io impressions after the 3 to 4 Dec refresh; rakeback calculator first impressions.

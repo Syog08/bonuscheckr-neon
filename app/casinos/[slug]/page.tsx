@@ -10,6 +10,8 @@ import MidArticleCTA from "@/components/MidArticleCTA";
 import StickyAffiliateCTA from "@/components/StickyAffiliateCTA";
 import Link from "next/link";
 import { getCasinoReviewBySlug, getAllCasinoReviewSlugs } from "@/lib/casinos";
+import BonusWatch from "@/components/BonusWatch";
+import { getBonusWatch } from "@/lib/bonus-data";
 
 export async function generateStaticParams() {
   const slugs = await getAllCasinoReviewSlugs();
@@ -51,6 +53,7 @@ export default async function CasinoReviewPage({
   const { slug } = await params;
   const review = await getCasinoReviewBySlug(slug);
   if (!review) notFound();
+  const watch = await getBonusWatch(review.casinoSlug);
 
   const readTime = Math.max(1, Math.ceil(review.content.split(/\s+/).length / 220));
 
@@ -151,6 +154,8 @@ export default async function CasinoReviewPage({
 
           {/* Terms at glance */}
           <TermsAtGlance terms={review.termsData} />
+
+          {watch && <BonusWatch watch={watch} termsChecked={review.lastUpdated} />}
 
           {/* Bonus-mechanics contextual link — strong internal signal into the two pillar guides */}
           <div className="my-5 rounded-md border border-line bg-bg-surface px-[14px] py-[12px] text-[13px] leading-[1.55] text-fg-muted sm:text-[14px]">
