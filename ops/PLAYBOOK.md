@@ -60,6 +60,8 @@ Keep subagent count small: max 3 in parallel, max 5 per run.
      If the newest date is older than 4 days, the sync is broken: check Vercel logs, tell Sergey if you can't fix it.
    - Affiliate signups: Mondays, read stake.com/affiliate/referred-users in Sergey's Chrome if available.
    - Competitor/SERP check for the page you plan to write (web search).
+   - Bonus data (see "Bonus data"): `bonus_snapshots` changed=true since the last run and `bonus_notes` from the
+     Telegram run for casinos we review. Any hit = re-read that casino's T&C today and refresh the review (highest priority after regressions).
 2a. **Traffic trend check** (every run, first thing after data; see "Traffic trend check" below). Site-level clicks and
    position vs before. If an alarm fires, the diagnosis and a fix are today's first action.
 2b. **Search Console review, fixed order** (every run, before deciding; see "GSC daily review" below):
@@ -201,6 +203,41 @@ Three parts. Every new page and every refresh goes through all of them.
 | Semrush | prepaid units (3,940 left on 27 Nov 2026) | max 250 units per week: `phrase_these` (10/keyword) for volume, `phrase_kdi` (50/keyword) only for the top 2 picks. Never `phrase_questions` or `phrase_related` (40/row). Stop at 1,000 units left and tell Sergey. |
 | Ahrefs | free plan, 0 units | only free tools (public domain rating). Don't call paid endpoints. |
 | Apify (scraping casino T&C pages) | paid credits | not used. Ask Sergey before any run. |
+
+## Bonus data (all channels, Sergey's ask 12 Dec 2026)
+We collect our own bonus facts. Every channel uses the same data, and every value keeps its source.
+Full website-vs-Telegram rules: ops/TELEGRAM.md "Website vs Telegram". Short version: T&C wins, never merge.
+
+| Table | What it holds | Filled by |
+|---|---|---|
+| `bonus_sources` | casino promo/terms pages + 17 official casino Telegram channels (kind promo, terms, telegram) | daily runs (add verified URLs) |
+| `bonus_snapshots` | weekly read of each promo/terms page: status, hash, `facts` (wagering, max_cashout, match_pct, max_bonus, free_spins, min_deposit, time_limit, headline, method script/chrome, page_url), `changed` | cron bonus-watch Mon 04:00 UTC + Chrome reads |
+| `tg_channel_posts` | every post from the casinos' Telegram channels, full text + `facts` | cron channel-watch daily 06:00 UTC |
+| `bonus_notes` | **curated public notes**: one line in OUR words per real bonus move. Shows on /bonus-changes and in the "Bonus watch" box on reviews only when status='published' | daily runs (Telegram run writes, growth run checks) |
+
+`facts` are regex hints, not verdicts. They point at what to re-check; a human-style T&C read decides.
+
+### How each channel uses it
+| Channel | Use | Owner |
+|---|---|---|
+| Casino reviews | "Bonus watch" box (automatic): terms-checked date (`casino_reviews.last_updated`), promo page last read, latest published notes. When the promo page or a Telegram post shows a change for a reviewed casino, re-read the T&C in Chrome the same day. Terms changed: update `terms_data`, `total_wagering`, verdict text and `last_updated`. Terms the same: still set `last_updated` = today (the check is real). Never bump the date without a real read. | growth run |
+| /bonus-changes | Weekly tracker page. Indexed automatically once 14 days hold 5+ published notes from 3+ casinos (else noindex, not in sitemap). Monday: make sure last week's moves are written up. | Telegram run writes, growth run QA |
+| Data-led guides | Pages built from our own numbers, e.g. "Average wagering at 25 crypto casinos", "Which crypto casinos cap bonus winnings". Only when 15+ casinos have a T&C-confirmed value for the metric. Show sample size and check date. These are the pages that earn links and AI citations. | growth run (counts toward 2 to 4 pages a week) |
+| Comparison tables | "Lowest wagering crypto casino bonuses" style tables, ranked from T&C-confirmed values only, each row dated and sourced. Same 15-casino rule. | growth run |
+| Telegram channel | Verdict posts on T&C-confirmed numbers; news posts for Telegram-only promos; link each post to the matching review or /bonus-changes with UTM `?utm_source=telegram&utm_medium=channel`. No affiliate links. | Telegram run |
+| Outreach (Quora, Bitcointalk) | Quote dated numbers from our data when they answer the question ("as of 12 Dec, X shows 40x on the deposit"). Link /bonus-changes or a review only per the link rules. | growth run |
+| AI search | Data pages and the tracker are what ChatGPT/Perplexity quote: keep "checked on" dates and sample sizes visible in the text, not only in tables. | growth run |
+
+### Writing a bonus note (rules for both runs)
+- One sentence or two, 20 to 280 characters, our words. Say what changed and what it means for the player.
+- Never copy the casino's text, never include promo codes, referral links or "click here".
+- `source_url` = the casino's own page or the t.me post. `kind`: page_change, terms_change, telegram, mismatch, new_offer, ended.
+- Write as status 'draft', review it as a separate pass (same checks as the Telegram reviewer: facts match the source, no hype, no codes), then set 'published'. Max ~10 notes a week: only moves a player would care about (welcome offer, wagering, caps, big time-limited promos). Skip match previews and generic ads.
+- A note is news, not a verdict. Verdicts need the T&C.
+
+### Coverage target
+- Every casino with a review needs a `terms` source (its bonus T&C URL) in `bonus_sources`, not only the promo page: promo pages rarely show wagering, so most `facts.wagering` are empty today.
+- Then grow T&C coverage toward 25 casinos so data-led guides and tables become possible.
 
 ## Outreach (automated, Sergey's OK 27 Nov 2026)
 Accounts are logged in inside Sergey's Chrome (Claude in Chrome tools). All use the name

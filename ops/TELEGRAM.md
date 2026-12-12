@@ -34,7 +34,9 @@ telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
 3. Pick today's topic (publisher skill). Monday: start from bonus_snapshots changed=true. Casino Telegram posts (tg_channel_posts) are leads, not facts.
 4. Write the post (publisher template, start param p_<casino>_<yyyymmdd>, no affiliate links).
 5. Review as a separate pass (content-reviewer skill). FIX max 2 rounds. REJECT = skip today.
+5a. Link back: every post links the matching review (bonuscheckr.com/casinos/<slug>) or /bonus-changes, with `?utm_source=telegram&utm_medium=channel&utm_campaign=<start param>`. No affiliate links.
 6. Insert into tg_posts: status approved (or rejected with review_note), publish_after = now.
+6a. Bonus notes for the site (PLAYBOOK "Bonus data"): from tg_channel_posts since the last run (dashboard flags help), write 0 to 3 `bonus_notes` for moves a player would care about. Draft, separate review pass, then published. Our words only, no codes, source = the t.me post or casino page. If a note concerns a casino we review, add "review re-check" to the log line so the growth run re-reads the T&C.
 7. Log one line below (date, topic, review result).
 8. Monday and Thursday: 3 lines of Telegram numbers for the twice-weekly update (lead skill review).
 

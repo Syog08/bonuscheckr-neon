@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { createClient } from '@supabase/supabase-js';
 import { isExpiredGapIssue } from '@/lib/seo-overrides';
+import { getBonusNotes, isIndexable } from '@/lib/bonus-data';
 
 // The canonical production URL. Falls back to the preview URL if env is unset.
 // Once NEXT_PUBLIC_SITE_URL is set to https://bonuscheckr.com in Vercel,
@@ -39,6 +40,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const contentDates = [...(guides ?? []), ...(reviews ?? [])]
     .map((x) => new Date(x.last_updated ?? x.publish_date).getTime())
     .filter((t) => !Number.isNaN(t));
+  // Bonus changes tracker: listed only once it has enough real entries to be indexed.
+  const changes = await getBonusNotes(14);
   const latestContent = contentDates.length ? new Date(Math.max(...contentDates)) : new Date('2026-12-01');
 
   // Static pages — homepage first, then hub pages, then trust pages.
@@ -61,6 +64,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    ...(isIndexable(changes)
+      ? [{ url: `${SITE_URL}/bonus-changes`, lastModified: new Date(changes[0].eventDate), changeFrequency: 'weekly' as const, priority: 0.7 }]
+      : []),
     {
       url: `${SITE_URL}/tools/bonus-calculator`,
       lastModified: new Date('2026-11-26'),

@@ -14,6 +14,12 @@ export default function Footer() {
             </span>
           </div>
           <nav className="flex flex-wrap gap-x-[18px] gap-y-[10px] text-[12px] text-fg-dim">
+            <Link href="/bonus-changes" className="transition-colors hover:text-fg-muted">
+              Bonus changes
+            </Link>
+            <a href="https://t.me/BonusCheckr" rel="noopener noreferrer" target="_blank" className="transition-colors hover:text-fg-muted">
+              Telegram
+            </a>
             <Link href="/privacy" className="transition-colors hover:text-fg-muted">
               Privacy
             </Link>
