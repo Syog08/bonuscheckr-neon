@@ -44,9 +44,12 @@ const HEADLINE = /(?:welcome\s+(?:bonus|offer|package|pack)|\d{2,3}\s?%\s*(?:dep
 function readHeadline(text: string): string | null {
   const m = HEADLINE.exec(text);
   if (!m) return null;
-  const start = m.index;
+  // Step back a few words to keep "Claim a $2,500" before "Welcome Package", but never past a separator.
+  const back = text.slice(Math.max(0, m.index - 30), m.index);
+  const cut = Math.max(...[". ", " | ", ": ", " - ", "! "].map((sep) => { const i = back.lastIndexOf(sep); return i < 0 ? -1 : i + sep.length; }));
+  const start = cut >= 0 ? m.index - back.length + cut : m.index - back.length === 0 ? 0 : m.index;
   let line = text.slice(start, m.index + 140);
-  line = line.split(/(?<=[.!?])\s/)[0].trim();
+  line = line.split(/(?<=[.!?])\s| \| /)[0].trim();
   return line.length > 150 ? line.slice(0, 147).replace(/\s\S*$/, "") + "…" : line;
 }
 
