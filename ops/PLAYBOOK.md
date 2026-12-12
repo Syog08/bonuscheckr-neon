@@ -235,6 +235,11 @@ Full website-vs-Telegram rules: ops/TELEGRAM.md "Website vs Telegram". Short ver
 - Write as status 'draft', review it as a separate pass (same checks as the Telegram reviewer: facts match the source, no hype, no codes), then set 'published'. Max ~10 notes a week: only moves a player would care about (welcome offer, wagering, caps, big time-limited promos). Skip match previews and generic ads.
 - A note is news, not a verdict. Verdicts need the T&C.
 
+### T&C reads (how, learned 12 Dec 2026)
+- Read in Sergey's Chrome, view only. Navigate standalone, then run JS on the page. Store one bonus_snapshots row per read with facts.method='chrome', facts.source_kind='terms', facts.confirmed='tc', and wagering, wagering_base (bonus / deposit+bonus), max_bet, time_limit, sticky, max_cashout. Add the URL to bonus_sources as kind 'terms'.
+- Where the T&C page lives: many casinos use /bonus-terms-and-conditions (BitStarz, Winz, KatsuBet); others put the multiplier only on the promo page (Metaspins, Bitcasino, Bets.io). A web search limited to the casino's domain finds the URL fastest.
+- Blocked from Malta: 7Bit, mBit (and the earlier geo list). Vave hides promo terms behind a click; FortuneJack uses deposit "missions"; BetFury shows the multiplier only after sign-up (record that as a fact, it is useful for players).
+
 ### Coverage target
 - Every casino with a review needs a `terms` source (its bonus T&C URL) in `bonus_sources`, not only the promo page: promo pages rarely show wagering, so most `facts.wagering` are empty today.
 - Then grow T&C coverage toward 25 casinos so data-led guides and tables become possible.
