@@ -19,10 +19,11 @@ telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
 | Publish queue | Supabase tg_posts (status approved, publish_after) -> cron /api/telegram/publish 10:30 UTC |
 | Bonus page watcher | Supabase bonus_sources -> cron /api/telegram/bonus-watch Mon 04:00 UTC -> bonus_snapshots (changed=true) |
 | Bot analytics | Supabase tg_events (start + param, analyse, not_bonus, button, help, latest) |
+| Dashboard for Sergey | Claude artifact "Telegram and bonus data" https://claude.ai/artifact/MHiQLYjoTLiTQy56B7njDR (live Supabase queries, nothing to republish). bonus_snapshots.facts holds the key numbers read by lib/bonus-facts.ts |
 
 ## Daily run (workdays)
 1. Health: read latest tg_health. analyser_ok false, or no row in 26h: fix it (telegram-bot-owner). If users were affected over a day, tell Sergey.
-2. Sources: if bonus_sources has under 25 active rows, add verified promo/terms URLs (open each in Chrome first).
+2. Sources: if bonus_sources has under 25 active rows, add verified promo/terms URLs (open each in Chrome first). If you added sources and the newest bonus_snapshots row is older than today, start one collection: Vercel > bonuscheckr-neon > Settings > Cron Jobs > /api/telegram/bonus-watch > Run (Sergey's Chrome). New pages need a baseline before changes can show.
 3. Pick today's topic (publisher skill). Monday: start from bonus_snapshots changed=true.
 4. Write the post (publisher template, start param p_<casino>_<yyyymmdd>, no affiliate links).
 5. Review as a separate pass (content-reviewer skill). FIX max 2 rounds. REJECT = skip today.
