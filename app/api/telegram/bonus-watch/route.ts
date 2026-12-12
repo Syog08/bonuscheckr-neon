@@ -47,7 +47,9 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
   const db = admin();
-  const { data: sources, error } = await db.from("bonus_sources").select("casino_slug, url").eq("active", true);
+  const { data: sources, error } = await db.from("bonus_sources").select("casino_slug, url").eq("active", true)
+    // Telegram channels are read by their own reader, not as bonus pages
+    .or("kind.is.null,kind.neq.telegram");
   if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
 
   const results = await Promise.all(
