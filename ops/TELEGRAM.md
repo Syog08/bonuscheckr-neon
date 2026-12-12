@@ -22,10 +22,16 @@ telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
 | Bot analytics | Supabase tg_events (start + param, analyse, not_bonus, button, help, latest) |
 | Dashboard for Sergey | Claude artifact "Telegram and bonus data" https://claude.ai/artifact/MHiQLYjoTLiTQy56B7njDR (live Supabase queries, nothing to republish). bonus_snapshots.facts holds the key numbers read by lib/bonus-facts.ts |
 
+## Website vs Telegram (Sergey, 12 Dec 2026)
+- Never merge website and Telegram values. Each number keeps its source (bonus_snapshots = website, tg_channel_posts = Telegram).
+- Website T&C wins for verdicts. A verdict post goes out only when the website T&C confirms the numbers. If the offer is Telegram-only or not yet on the site, either wait or write it as news ("announced on their channel, terms not published yet"), never as a verdict.
+- The dashboard section "Website vs Telegram" flags: Telegram-only promo, Mismatch (same kind of offer, different numbers), Announced, not yet on site (posted after the last website check). On a mismatch, re-read the T&C in Chrome before writing.
+- Every channel post is stored in full; the dashboard tags it Bonus or Other.
+
 ## Daily run (workdays)
 1. Health: read latest tg_health. analyser_ok false, or no row in 26h: fix it (telegram-bot-owner). If users were affected over a day, tell Sergey.
 2. Sources: if bonus_sources has under 25 active rows, add verified promo/terms URLs (open each in Chrome first). If you added sources and the newest bonus_snapshots row is older than today, start one collection: Vercel > bonuscheckr-neon > Settings > Cron Jobs > /api/telegram/bonus-watch > Run (Sergey's Chrome). New pages need a baseline before changes can show.
-3. Pick today's topic (publisher skill). Monday: start from bonus_snapshots changed=true.
+3. Pick today's topic (publisher skill). Monday: start from bonus_snapshots changed=true. Casino Telegram posts (tg_channel_posts) are leads, not facts.
 4. Write the post (publisher template, start param p_<casino>_<yyyymmdd>, no affiliate links).
 5. Review as a separate pass (content-reviewer skill). FIX max 2 rounds. REJECT = skip today.
 6. Insert into tg_posts: status approved (or rejected with review_note), publish_after = now.
