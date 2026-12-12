@@ -12,11 +12,12 @@ export type BonusFacts = {
   free_spins: string | null;   // "50"
   min_deposit: string | null;  // "$20"
   time_limit: string | null;   // "30 days"
+  headline: string | null;     // first promo line, e.g. "Welcome bonus 100% up to $1,000 + 50 free spins"
 };
 
 const AMOUNT = String.raw`(?:[$€£]\s?[\d][\d,.]*(?:\s?[kK])?|[\d][\d,.]*\s?(?:USD|EUR|USDT|USDC|BTC|ETH|GBP|CAD|AUD|mBTC)\b)`;
 
-const PATTERNS: Record<keyof BonusFacts, RegExp[]> = {
+const PATTERNS: Record<Exclude<keyof BonusFacts, "headline">, RegExp[]> = {
   wagering: [
     /(?:wager(?:ing)?|playthrough|play-through|rollover|turnover)(?:\s+requirements?)?(?:\s+(?:of|is|are|at))?\s*[:=]?\s*(?:x\s?)?(\d{1,3})\s?(?:x|×|times)\b/i,
     /\b(\d{1,3})\s?(?:x|×|times)\s+(?:the\s+)?(?:wager(?:ing)?|playthrough|rollover|turnover)/i,
@@ -37,9 +38,21 @@ function tidy(v: string): string {
   return v.replace(/[.,]+$/, "").replace(/\s+/g, " ").replace(/\s?(x|×|times)$/i, "x").trim();
 }
 
+// The first bit of text that reads like the offer itself, cut to one short line.
+const HEADLINE = /(?:welcome\s+(?:bonus|offer|package|pack)|\d{2,3}\s?%\s*(?:deposit\s+)?(?:match|bonus|up\s+to)|up\s+to\s+[$€£]?\s?\d|\d{1,4}\s*free\s+spins|rakeback|cashback)/i;
+
+function readHeadline(text: string): string | null {
+  const m = HEADLINE.exec(text);
+  if (!m) return null;
+  const start = m.index;
+  let line = text.slice(start, m.index + 140);
+  line = line.split(/(?<=[.!?])\s/)[0].trim();
+  return line.length > 150 ? line.slice(0, 147).replace(/\s\S*$/, "") + "…" : line;
+}
+
 export function readBonusFacts(text: string): BonusFacts {
-  const out = {} as BonusFacts;
-  for (const key of Object.keys(PATTERNS) as (keyof BonusFacts)[]) {
+  const out = { headline: readHeadline(text) } as BonusFacts;
+  for (const key of Object.keys(PATTERNS) as (Exclude<keyof BonusFacts, "headline">)[]) {
     let val: string | null = null;
     for (const re of PATTERNS[key]) {
       const m = text.match(re);
