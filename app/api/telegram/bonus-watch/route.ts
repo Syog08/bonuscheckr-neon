@@ -1,10 +1,12 @@
 // Weekly cron: fetches each casino bonus page in Supabase bonus_sources, stores a
 // text hash in bonus_snapshots and flags pages whose text changed since last week.
 // "Casino X changed its bonus" is the best fresh content for the Telegram channel.
+// It also reads the key numbers (facts) so the Telegram dashboard can show what changed.
 // Sites that block bots return a non-200 status; those are logged, not retried.
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "crypto";
 import { admin } from "@/lib/telegram";
+import { readBonusFacts, type BonusFacts } from "@/lib/bonus-facts";
 
 export const maxDuration = 120;
 export const dynamic = "force-dynamic";
@@ -32,6 +34,7 @@ export async function GET(req: NextRequest) {
       let status = 0;
       let hash: string | null = null;
       let excerpt: string | null = null;
+      let facts: BonusFacts | null = null;
       try {
         const res = await fetch(s.url, {
           headers: { "user-agent": "Mozilla/5.0 (compatible; BonusCheckrBot/1.0; +https://bonuscheckr.com)" },
@@ -42,6 +45,7 @@ export async function GET(req: NextRequest) {
           const text = pageText(await res.text());
           hash = createHash("sha256").update(text).digest("hex");
           excerpt = text.slice(0, 4000);
+          facts = readBonusFacts(text);
         }
       } catch {
         status = 0;
@@ -51,7 +55,7 @@ export async function GET(req: NextRequest) {
         .eq("url", s.url).not("content_hash", "is", null)
         .order("checked_at", { ascending: false }).limit(1);
       const changed = !!(hash && prev?.[0]?.content_hash && prev[0].content_hash !== hash);
-      await db.from("bonus_snapshots").insert({ casino_slug: s.casino_slug, url: s.url, status, content_hash: hash, excerpt, changed });
+      await db.from("bonus_snapshots").insert({ casino_slug: s.casino_slug, url: s.url, status, content_hash: hash, excerpt, changed, facts });
       return { url: s.url, status, changed };
     }),
   );
