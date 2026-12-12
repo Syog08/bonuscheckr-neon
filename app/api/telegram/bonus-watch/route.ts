@@ -11,14 +11,35 @@ import { readBonusFacts, type BonusFacts } from "@/lib/bonus-facts";
 export const maxDuration = 120;
 export const dynamic = "force-dynamic";
 
+function decode(s: string): string {
+  return s
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&#0*39;|&apos;|&#x0*27;/gi, "'")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+}
+
 function pageText(html: string): string {
-  return html
+  return decode(html
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<[^>]+>/g, " "))
     .replace(/\s+/g, " ")
     .trim();
+}
+
+// Title and description tags. Many crypto casinos render their page with JavaScript,
+// so these are often the only offer text a plain fetch sees.
+function pageMeta(html: string): string {
+  const out: string[] = [];
+  const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1];
+  for (const re of [
+    /<meta[^>]+(?:name|property)=["'](?:og:)?description["'][^>]*content=["']([^"']*)["']/gi,
+    /<meta[^>]+content=["']([^"']*)["'][^>]*(?:name|property)=["'](?:og:)?description["']/gi,
+  ]) for (const m of html.matchAll(re)) out.push(m[1]);
+  if (title) out.push(title);
+  return [...new Set(out.map((t) => decode(t).replace(/\s+/g, " ").trim()).filter(Boolean))].join(" . ");
 }
 
 export async function GET(req: NextRequest) {
@@ -42,10 +63,14 @@ export async function GET(req: NextRequest) {
         });
         status = res.status;
         if (res.ok) {
-          const text = pageText(await res.text());
+          const html = await res.text();
+          const text = pageText(html);
+          const meta = pageMeta(html);
           hash = createHash("sha256").update(text).digest("hex");
-          excerpt = text.slice(0, 4000);
-          facts = readBonusFacts(text);
+          excerpt = (meta ? `${meta} || ` : "") + text.slice(0, 4000);
+          facts = readBonusFacts(meta ? `${meta} . ${text}` : text);
+          // No offer line found: show the page's own description or title instead.
+          if (!facts.headline && meta) facts.headline = meta.split(" . ")[0].slice(0, 150);
         }
       } catch {
         status = 0;
@@ -53,6 +78,8 @@ export async function GET(req: NextRequest) {
       const { data: prev } = await db
         .from("bonus_snapshots").select("content_hash")
         .eq("url", s.url).not("content_hash", "is", null)
+        // compare with an earlier day, so a second run on the same day can't flag a false change
+        .lt("checked_at", new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z").toISOString())
         .order("checked_at", { ascending: false }).limit(1);
       const changed = !!(hash && prev?.[0]?.content_hash && prev[0].content_hash !== hash);
       await db.from("bonus_snapshots").insert({ casino_slug: s.casino_slug, url: s.url, status, content_hash: hash, excerpt, changed, facts });
