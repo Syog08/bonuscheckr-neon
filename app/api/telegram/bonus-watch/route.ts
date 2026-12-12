@@ -78,6 +78,8 @@ export async function GET(req: NextRequest) {
       const { data: prev } = await db
         .from("bonus_snapshots").select("content_hash")
         .eq("url", s.url).not("content_hash", "is", null)
+        // pages read in Chrome hash the visible text, not the raw HTML: never compare with those
+        .or("facts->>method.is.null,facts->>method.neq.chrome")
         // compare with an earlier day, so a second run on the same day can't flag a false change
         .lt("checked_at", new Date(new Date().toISOString().slice(0, 10) + "T00:00:00Z").toISOString())
         .order("checked_at", { ascending: false }).limit(1);
