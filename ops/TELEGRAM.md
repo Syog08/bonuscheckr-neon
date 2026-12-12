@@ -17,6 +17,7 @@ telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
 | Dry run of a bot reply | /api/telegram/preview?text=... |
 | Health + webhook wiring | cron /api/telegram/health 05:30 UTC daily -> Supabase tg_health |
 | Publish queue | Supabase tg_posts (status approved, publish_after) -> cron /api/telegram/publish 10:30 UTC |
+| Casino Telegram watcher | Supabase bonus_sources (kind='telegram', official channels only) -> cron /api/telegram/channel-watch daily 06:00 UTC -> tg_channel_posts (new posts, facts). Summarise and verify, never repost word for word, no casino affiliate codes |
 | Bonus page watcher | Supabase bonus_sources -> cron /api/telegram/bonus-watch Mon 04:00 UTC -> bonus_snapshots (changed=true) |
 | Bot analytics | Supabase tg_events (start + param, analyse, not_bonus, button, help, latest) |
 | Dashboard for Sergey | Claude artifact "Telegram and bonus data" https://claude.ai/artifact/MHiQLYjoTLiTQy56B7njDR (live Supabase queries, nothing to republish). bonus_snapshots.facts holds the key numbers read by lib/bonus-facts.ts |

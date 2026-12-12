@@ -23,6 +23,10 @@
     {
       "path": "/api/telegram/bonus-watch",
       "schedule": "0 4 * * 1"
+    },
+    {
+      "path": "/api/telegram/channel-watch",
+      "schedule": "0 6 * * *"
     }
   ]
 }
