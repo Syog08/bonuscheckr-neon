@@ -5,6 +5,8 @@ export interface CasinoReview {
   slug: string;
   casinoName: string;
   casinoSlug: string;
+  // true = page stays live for readers and links, but search engines are told not to index it.
+  noindex: boolean;
   metaTitle: string;
   metaDescription: string;
   verdict: "good" | "fair" | "risky" | "avoid";
@@ -66,7 +68,6 @@ export async function getCasinoReviewBySlug(slug: string): Promise<CasinoReview 
     .select("*")
     .eq("slug", slug)
     .eq("status", "published")
-    .eq("noindex", false)
     .maybeSingle();
 
   if (error || !review) return null;
@@ -103,6 +104,7 @@ export async function getCasinoReviewBySlug(slug: string): Promise<CasinoReview 
     slug: row.slug,
     casinoName: row.casino_name,
     casinoSlug: row.casino_slug,
+    noindex: Boolean(row.noindex),
     metaTitle: CASINO_SEO_OVERRIDES[row.slug]?.metaTitle || row.meta_title || row.verdict_title,
     metaDescription:
       CASINO_SEO_OVERRIDES[row.slug]?.metaDescription || row.meta_description || row.verdict_summary,
@@ -166,7 +168,6 @@ export async function getAllCasinoReviewSlugs(): Promise<string[]> {
   const { data } = await supabase
     .from("casino_reviews")
     .select("slug")
-    .eq("status", "published")
-    .eq("noindex", false);
+    .eq("status", "published");
   return (data || []).map((r: { slug: string }) => r.slug);
 }

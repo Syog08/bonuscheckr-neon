@@ -9,6 +9,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 
 export type GuideRow = {
   slug: string;
+  noindex?: boolean | null;
   title: string;
   meta_title: string | null;
   meta_description: string | null;
@@ -39,6 +40,7 @@ export type AuthorRow = {
 
 export type CasinoReviewRow = {
   slug: string;
+  noindex?: boolean | null;
   casino_name: string;
   casino_slug: string;
   verdict: "good" | "fair" | "risky" | "avoid";

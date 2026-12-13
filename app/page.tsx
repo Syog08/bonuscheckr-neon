@@ -4,6 +4,10 @@ import BonusAnalyser from "@/components/BonusAnalyser";
 import ValuePropCards from "@/components/ValuePropCards";
 import RealityCheck from "@/components/RealityCheck";
 import GuideTeasers from "@/components/GuideTeasers";
+import RatedCasinos from "@/components/RatedCasinos";
+
+// Casino scores on the homepage come from the database; refresh hourly.
+export const revalidate = 3600;
 
 const HOME_TITLE = "BonusCheckr — Is that casino bonus actually worth claiming?";
 const HOME_DESC =
@@ -75,6 +79,9 @@ export default function HomePage() {
           <ValuePropCards />
         </div>
       </section>
+
+      {/* Our casino scores */}
+      <RatedCasinos />
 
       {/* Reality check */}
       <RealityCheck />

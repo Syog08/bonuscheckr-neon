@@ -6,11 +6,11 @@ import { getAllCasinoReviews } from "@/lib/casinos";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
-  title: "Casino reviews — BonusCheckr",
+  title: "Crypto Casino Bonus Reviews, Scored on the Terms | BonusCheckr",
   description:
     "Honest reviews of crypto and offshore casinos. Good, fair, risky, or avoid — scored on the bonus terms that actually matter.",
   alternates: { canonical: "https://bonuscheckr.com/casinos" },
-  ...social("Casino reviews — BonusCheckr", "Honest reviews of crypto and offshore casinos. Good, fair, risky, or avoid — scored on the bonus terms that actually matter.", "https://bonuscheckr.com/casinos"),
+  ...social("Crypto Casino Bonus Reviews, Scored on the Terms | BonusCheckr", "Honest reviews of crypto and offshore casinos. Good, fair, risky, or avoid — scored on the bonus terms that actually matter.", "https://bonuscheckr.com/casinos"),
 };
 
 const VERDICT_PILL: Record<string, { bg: string; border: string; text: string; label: string }> = {
@@ -100,6 +100,25 @@ export default async function CasinosIndexPage() {
               })}
             </div>
           )}
+
+          <div className="mt-8 rounded-md border border-line bg-bg-surface p-5">
+            <h2 className="mb-3 text-[17px] font-bold tracking-[-0.015em] text-fg sm:text-[19px]">How we score a casino bonus</h2>
+            <p className="mb-3 text-[13px] leading-[1.6] text-fg-muted sm:text-[14px]">
+              We read the bonus terms on the casino&apos;s own site and score the offer out of 10 on what it costs you to turn it into cash. The main inputs:
+            </p>
+            <ul className="mb-3 list-disc space-y-1 pl-5 text-[13px] leading-[1.6] text-fg-muted sm:text-[14px]">
+              <li><strong className="text-fg">Wagering and its base.</strong> 35x on the bonus only is half the work of 35x on deposit plus bonus.</li>
+              <li><strong className="text-fg">Expected loss while wagering.</strong> Total bets times the house edge, compared with the bonus you get.</li>
+              <li><strong className="text-fg">Time limit and max bet.</strong> Short deadlines and low bet caps cut the chance you finish.</li>
+              <li><strong className="text-fg">Sticky or non-sticky, and cashout caps.</strong> Whether your own deposit stays free, and whether wins are capped.</li>
+            </ul>
+            <p className="text-[13px] leading-[1.6] text-fg-muted sm:text-[14px]">
+              Every review shows the date we last checked the terms. Offers change often, so we re-check reviews and log changes on{" "}
+              <Link href="/bonus-changes" className="text-accent hover:underline">bonus changes</Link>. Some links are affiliate links; they never change a score (
+              <Link href="/affiliate-disclosure" className="text-accent hover:underline">affiliate disclosure</Link>). Want to check an offer we have not reviewed?{" "}
+              <Link href="/" className="text-accent hover:underline">Paste its terms into the analyser</Link>.
+            </p>
+          </div>
         </div>
       </section>
     </>
