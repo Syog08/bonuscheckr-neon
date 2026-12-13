@@ -36,7 +36,7 @@ export async function generateMetadata({
     title: guide.meta_title,
     description: guide.meta_description,
     alternates: { canonical: url },
-    ...(isExpiredGapIssue(guide.slug, guide.publish_date)
+    ...(guide.noindex || isExpiredGapIssue(guide.slug, guide.publish_date)
       ? { robots: { index: false, follow: true } }
       : {}),
     ...social(guide.meta_title, guide.meta_description, url, "article"),

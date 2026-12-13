@@ -34,6 +34,8 @@ export async function generateMetadata({
     title: review.metaTitle,
     description: review.metaDescription,
     alternates: { canonical: url },
+    // noindex in the database keeps the page live but out of search results.
+    ...(review.noindex ? { robots: { index: false, follow: true } } : {}),
     ...social(review.metaTitle, review.metaDescription, url, "article"),
   };
 }

@@ -5,11 +5,11 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllGuides } from "@/lib/guides";
 
 export const metadata: Metadata = {
-  title: "Guides — BonusCheckr",
+  title: "Casino Bonus Guides: Wagering, Sticky Bonuses, EV | BonusCheckr",
   description:
     "Guides on casino bonus terms, wagering requirements, and how to spot a bad deal. Written for crypto and offshore casino players.",
   alternates: { canonical: "https://bonuscheckr.com/guides" },
-  ...social("Guides — BonusCheckr", "Guides on casino bonus terms, wagering requirements, and how to spot a bad deal. Written for crypto and offshore casino players.", "https://bonuscheckr.com/guides"),
+  ...social("Casino Bonus Guides: Wagering, Sticky Bonuses, EV | BonusCheckr", "Guides on casino bonus terms, wagering requirements, and how to spot a bad deal. Written for crypto and offshore casino players.", "https://bonuscheckr.com/guides"),
 };
 
 export default async function GuidesIndexPage() {

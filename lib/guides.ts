@@ -7,6 +7,8 @@ export interface Guide {
   title: string;
   meta_title: string;
   meta_description: string;
+  // true = page stays live for readers and links, but search engines are told not to index it.
+  noindex: boolean;
   description: string | null;
   publish_date: string | null;
   last_updated: string | null;
@@ -79,7 +81,6 @@ export async function getGuideBySlug(slug: string): Promise<Guide | null> {
     .select("*")
     .eq("slug", slug)
     .eq("status", "published")
-    .eq("noindex", false)
     .maybeSingle();
 
   if (error || !guide) return null;
@@ -137,6 +138,7 @@ export async function getGuideBySlug(slug: string): Promise<Guide | null> {
   return {
     slug: row.slug,
     title: row.title,
+    noindex: Boolean(row.noindex),
     meta_title: GUIDE_SEO_OVERRIDES[row.slug]?.metaTitle || row.meta_title || row.title,
     meta_description:
       GUIDE_SEO_OVERRIDES[row.slug]?.metaDescription || row.meta_description || row.description || "",
@@ -180,7 +182,6 @@ export async function getAllGuideSlugs(): Promise<string[]> {
   const { data } = await supabase
     .from("guides")
     .select("slug")
-    .eq("status", "published")
-    .eq("noindex", false);
+    .eq("status", "published");
   return (data || []).map((r: { slug: string }) => r.slug);
 }

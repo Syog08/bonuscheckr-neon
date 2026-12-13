@@ -1,7 +1,7 @@
 const valueProps = [
   {
     title: "Zero spin",
-    body: "Every verdict backed by actual maths. If a bonus is -EV, we say so. No affiliate bias.",
+    body: "Every verdict backed by actual maths. If a bonus is -EV, we say so, even when we have an affiliate link.",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
