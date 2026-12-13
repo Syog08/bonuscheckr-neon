@@ -46,3 +46,4 @@ telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
 8. Monday and Thursday: 3 lines of Telegram numbers for the twice-weekly update (lead skill review).
 
 ## Log
+- 2026-12-13 (Sun, Sergey asked): first verdict post, Sportsbet.io casino welcome 100% up to 300 USDT, SKIP 4.8, msg 13. Reviewer: REJECT on Shuffle (welcome offer not on shuffle.com today), FIX on Sportsbet.io applied. Chrome reads of 7 casinos done (rows 89-95); Coins.Game sign-up free spins gone from page text.
