@@ -107,3 +107,9 @@
 - Outreach skipped: Sergey's Chrome is logged out of Bitcointalk again ("Welcome, Guest"), third time. Per rules, no retry; told Sergey.
 - Next: Mon 14 Dec weekly run + update; free-spins recheck; #28 Duelbits row; #21 calculator presets.
 - Update 11 Dec 10:20 UTC: Sergey logged back in. Posted Bitcointalk reply 4 (first link, to the bonus-abuse guide, which lost position) in topic 5602544 "Different type of bettor that frequently being ban/restricted/limit": 5 bonus-term triggers behind most "winnings voided" cases. Heartbeat set to ok.
+
+## Audit, Sun 13 Dec 2026 (one-time full site audit, own thread)
+- Crawled all 43 sitemap URLs from prod (Chrome): all 200, no broken internal links, canonicals self, one H1 each, Article/Review/FAQ schema present, server times ~300 ms. Gap issues and /predictions are noindex as planned.
+- Content: Shuffle review still said "6.8/10, Fair" in the body while the score is 4.6. Rewrote the verdict section, meta title/description, cons and FAQ. good-vs-bad guide listed Shuffle 6.8. Shuffle review and wagering guide said the market average is 25-30x; our T&C data (15 casinos) says 30x-40x, 40x most common. All fixed in Supabase.
+- Stale pages set noindex (stay live, out of sitemap): Roobet Drops & Wins review (last checked April, live promo page shows a different offer), World Cup 2026 sportsbooks guide (event over), Cloudbet Pulse vs The Gap (predictions leftover). Delete/redirect is Sergey's call.
+- Code (PR #78): noindex column now means live + robots noindex (before: 404). Homepage lists rated casinos with scores. /casinos got a "How we score" block. Hub titles clearer. Replaced the "No affiliate bias" claim.
