@@ -12,6 +12,9 @@ import { getGuideBySlug, getAllGuideSlugs } from "@/lib/guides";
 import BonusCalculator from "@/components/BonusCalculator";
 import { GUIDES_WITH_CALCULATOR, isExpiredGapIssue } from "@/lib/seo-overrides";
 import CasinoPicks from "@/components/CasinoPicks";
+import TableOfContents from "@/components/TableOfContents";
+import GuideVisual from "@/components/GuideVisuals";
+import { extractToc } from "@/lib/toc";
 
 export async function generateStaticParams() {
   const slugs = await getAllGuideSlugs();
@@ -131,6 +134,8 @@ export default async function GuidePage({
             <span>{guide.updated}</span>
             <span className="text-line-strong">·</span>
             <span>{readTime} min read</span>
+            <span className="text-line-strong">·</span>
+            <Link href="/how-we-test" className="underline underline-offset-2 hover:text-fg-muted">How we test</Link>
           </div>
 
           <h1 className="mb-[22px] text-[28px] font-bold leading-[1.15] tracking-[-0.025em] text-fg sm:mb-[26px] sm:text-[34px] lg:text-[36px]">
@@ -140,6 +145,10 @@ export default async function GuidePage({
           <TLDRCallout>
             <MarkdownRenderer content={guide.tldr} />
           </TLDRCallout>
+
+          <TableOfContents items={extractToc(guide.content)} />
+
+          <GuideVisual slug={guide.slug} />
 
           <MarkdownRenderer content={bodyBeforeCTA} />
 

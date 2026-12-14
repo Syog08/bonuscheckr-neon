@@ -12,3 +12,7 @@ Rules (head-of-design skill, Sergey OK 14 Dec 2026): official files only, from t
 | Wild.io | none yet | site shows a Christmas logo. Retry after 10 Jan 2027 | |
 
 How to collect: open the casino home page in Chrome, read the header logo element (svg or img src) with the browser tool, save as SVG. Offer lines for lists live in lib/casino-brand.ts: update them when a review's terms change.
+
+## Promo page screenshots (public/evidence)
+- Taken 14 Dec 2026 in Chrome from each casino's own promotions page, cropped to remove account header and cookie banners, webp 1000px wide. Map lives in components/PromoEvidence.tsx.
+- Refresh when a review's terms are re-checked; update the date in the map.

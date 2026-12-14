@@ -88,6 +88,9 @@ export default function CasinoVerdictHero(props: VerdictHeroProps) {
             {props.score}
           </div>
           <div className="mt-[2px] font-mono text-[10px] text-fg-dim">/ 10</div>
+          <Link href="/how-we-test" className="mt-[6px] text-[11px] text-fg-dim underline underline-offset-2 hover:text-fg-muted">
+            How we score
+          </Link>
         </div>
         <div className="flex-1 pt-[6px]">
           <p className="text-[20px] font-bold leading-[1.25] tracking-[-0.01em] text-fg sm:text-[22px]">

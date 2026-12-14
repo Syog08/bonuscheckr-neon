@@ -12,6 +12,9 @@ import Link from "next/link";
 import { getCasinoReviewBySlug, getAllCasinoReviewSlugs } from "@/lib/casinos";
 import BonusWatch from "@/components/BonusWatch";
 import CasinoPicks from "@/components/CasinoPicks";
+import TableOfContents from "@/components/TableOfContents";
+import PromoEvidence from "@/components/PromoEvidence";
+import { extractToc } from "@/lib/toc";
 import { getBonusWatch } from "@/lib/bonus-data";
 
 export async function generateStaticParams() {
@@ -133,6 +136,8 @@ export default async function CasinoReviewPage({
             <span>{review.updated}</span>
             <span className="text-line-strong">·</span>
             <span>{readTime} min read</span>
+            <span className="text-line-strong">·</span>
+            <Link href="/how-we-test" className="underline underline-offset-2 hover:text-fg-muted">How we test</Link>
           </div>
 
           {/* Verdict hero */}
@@ -153,6 +158,8 @@ export default async function CasinoReviewPage({
           <TermsAtGlance terms={review.termsData} />
 
           {watch && <BonusWatch watch={watch} termsChecked={review.lastUpdated} />}
+
+          <PromoEvidence casinoSlug={review.casinoSlug} casinoName={review.casinoName} />
 
           {(review.verdict === "avoid" || review.verdict === "risky") && (
             <CasinoPicks
@@ -184,6 +191,8 @@ export default async function CasinoReviewPage({
 
           {/* Pros/cons */}
           <ProsCons pros={review.pros} cons={review.cons} />
+
+          <TableOfContents items={extractToc(review.content)} />
 
           {/* Full analysis heading */}
           <h2 className="mb-4 mt-10 text-[20px] font-bold tracking-[-0.015em] text-fg sm:text-[22px]">
