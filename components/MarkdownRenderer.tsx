@@ -1,13 +1,23 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Components } from "react-markdown";
+import type { ReactNode } from "react";
+import { slugifyHeading } from "@/lib/toc";
+
+function textOf(node: ReactNode): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (typeof node === "object" && "props" in node) return textOf((node as { props: { children?: ReactNode } }).props.children);
+  return "";
+}
 
 // Maps GFM markdown to BonusCheckr's dark-first styled components.
 // Re-skins without changing semantic HTML — SEO stays intact.
 const components: Components = {
   h1: () => null, // H1 is rendered separately with metadata
   h2: ({ children }) => (
-    <h2 className="mb-[14px] mt-9 text-[20px] font-bold tracking-[-0.015em] text-fg sm:text-[22px]">
+    <h2 id={slugifyHeading(textOf(children))} className="mb-[14px] mt-9 scroll-mt-20 text-[20px] font-bold tracking-[-0.015em] text-fg sm:text-[22px]">
       {children}
     </h2>
   ),
@@ -62,6 +72,16 @@ const components: Components = {
     </a>
   ),
   blockquote: ({ children }) => {
+    // "> Example: ..." or "> Worked example: ..." renders as a neutral worked-example card.
+    const text = textOf(children).trim();
+    if (/^(worked )?example\b/i.test(text)) {
+      return (
+        <div className="mb-6 rounded-md border border-line bg-bg-surface p-4">
+          <div className="mb-2 text-[11px] font-semibold text-warning">Worked example</div>
+          <div className="text-[13px] leading-[1.65] text-fg sm:text-[14px]">{children}</div>
+        </div>
+      );
+    }
     // Special-case TL;DR callouts: if first child starts with "TL;DR:",
     // render as green callout. Otherwise plain blockquote.
     // (We'll default all blockquotes to the green callout style since

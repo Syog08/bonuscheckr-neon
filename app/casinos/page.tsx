@@ -50,7 +50,8 @@ export default async function CasinosIndexPage() {
             Good, fair, risky, or avoid. Every verdict is based on the terms that actually decide whether you walk away with money. No 8/10 for everyone.
           </p>
           <p className="-mt-4 mb-6 text-[12px] text-fg-dim">
-            Ranked by score. Claim links are sponsored; they never change a score. 18+.
+            Ranked by score. Claim links are sponsored; they never change a score. 18+.{" "}
+            <Link href="/how-we-test" className="underline hover:text-fg-muted">How we test</Link>
           </p>
 
           {reviews.length === 0 ? (

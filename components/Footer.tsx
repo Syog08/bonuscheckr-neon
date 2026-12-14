@@ -20,6 +20,9 @@ export default function Footer() {
             <a href="https://t.me/BonusCheckr" rel="noopener noreferrer" target="_blank" className="transition-colors hover:text-fg-muted">
               Telegram
             </a>
+            <Link href="/how-we-test" className="transition-colors hover:text-fg-muted">
+              How we test
+            </Link>
             <Link href="/privacy" className="transition-colors hover:text-fg-muted">
               Privacy
             </Link>

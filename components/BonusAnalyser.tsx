@@ -19,13 +19,20 @@ interface AnalysisResult {
   positives: string[];
 }
 
+// Sample terms for the "Try an example" button: a typical crypto casino welcome offer,
+// not a real casino's text. Lets first-time visitors see a verdict in one click.
+const EXAMPLE_TERMS =
+  "Welcome bonus: 100% match up to $500 on your first deposit (min $20). Wagering: 40x the bonus amount. Bonus funds valid for 7 days. Max bet while wagering: $5. Max cashout from bonus: 10x the bonus. Slots count 100%, live casino and table games count 10%. Sticky bonus: deposit and bonus are locked together until wagering is complete.";
+
 export default function BonusAnalyser() {
-  const [terms, setTerms] = useState("");
+  const [termsInput, setTerms] = useState("");
+  const [isExample, setIsExample] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<AnalysisResult | null>(null);
 
-  async function handleAnalyse() {
+  async function handleAnalyse(input?: string) {
+    const terms = input ?? termsInput;
     if (terms.trim().length < 10) return;
     setLoading(true);
     setError(null);
@@ -51,8 +58,16 @@ export default function BonusAnalyser() {
     }
   }
 
+  function handleExample() {
+    setTerms(EXAMPLE_TERMS);
+    setIsExample(true);
+    track("analyse_example");
+    handleAnalyse(EXAMPLE_TERMS);
+  }
+
   function handleReset() {
     setTerms("");
+    setIsExample(false);
     setResult(null);
     setError(null);
   }
@@ -68,8 +83,11 @@ export default function BonusAnalyser() {
             Copy the T&Cs from any casino bonus page and paste them below.
           </p>
           <textarea
-            value={terms}
-            onChange={(e) => setTerms(e.target.value)}
+            value={termsInput}
+            onChange={(e) => {
+              setTerms(e.target.value);
+              setIsExample(false);
+            }}
             placeholder="e.g. 100% match up to 200. 35x wagering on bonus. Max bet 5. Games excluded: live casino, jackpots..."
             rows={7}
             className="w-full rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/20 text-sm p-4 resize-none focus:outline-none focus:border-white/30 transition-colors"
@@ -77,8 +95,8 @@ export default function BonusAnalyser() {
         </div>
         <div className="flex items-center gap-3">
           <button
-            onClick={handleAnalyse}
-            disabled={loading || terms.trim().length < 10}
+            onClick={() => handleAnalyse()}
+            disabled={loading || termsInput.trim().length < 10}
             className="flex-1 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-sm py-3 transition-colors"
           >
             {loading ? (
@@ -93,6 +111,14 @@ export default function BonusAnalyser() {
               "Analyse Bonus"
             )}
           </button>
+          {!termsInput && !loading && (
+            <button
+              onClick={handleExample}
+              className="px-4 py-3 rounded-xl border border-white/10 text-white/70 hover:text-white hover:border-white/30 text-sm font-medium transition-colors"
+            >
+              Try an example
+            </button>
+          )}
           {(result || error) && (
             <button
               onClick={handleReset}
@@ -107,6 +133,11 @@ export default function BonusAnalyser() {
         <div className="rounded-xl border border-red-400/30 bg-red-400/10 p-4 text-red-400 text-sm">
           {error}
         </div>
+      )}
+      {result && isExample && (
+        <p className="text-center text-xs text-white/40">
+          Example terms, not a real casino. Paste your own offer above to check it.
+        </p>
       )}
       {result && <LiveVerdictCard result={result} />}
     </div>
