@@ -42,6 +42,12 @@
 | 35 | Shuffle: casino.org and TheSpike disagree on terms; settle from our T&C read (bonus_snapshots id 87), add a dated "verified terms" line | refresh | 3 | 4 | 1 | 12 | todo |
 | 36 | Copy seo-overrides titles/descriptions into DB for wagering and sticky guides (DB 81 and 68 chars) | hygiene | 2 | 4 | 1 | 8 | todo |
 | 37 | BC.Game rakeback section (TOPICS #1 now, score 60) with rakeback calculator link, terms from bc.game today | refresh | 4 | 3 | 2 | 6 | todo |
+| 38 | Competitor map 14 Dec (Sergey OK): own the non-sticky cluster (~4,200 impr/90d, pos 14 to 25, 2 clicks). Deepest sticky vs non-sticky page: USDT worked examples, mini calculator, table of which crypto casinos use which type. Beat LCB, VIP-Grinders, parasite pages | refresh | 5 | 3 | 3 | 5 | todo, next after #33 |
+| 39 | AI instructions page (idea from bonus.com/ai-instructions, own text): who we are, what we cover, how to cite us, last-updated dates. Link from footer, add to llms.txt if present | GEO | 3 | 4 | 1 | 12 | todo |
+| 40 | Analyser/calculator presets for 10 crypto casinos from bonus_notes, with sticky rules + max cashout (jeangalea.com calculator gap). Merges #16 and #21 | tool | 5 | 3 | 3 | 5 | todo |
+| 41 | Draft media pitch for Sergey: offer the analyser as a free embed to crypto media blogs (Coinranking style). Draft only, Sergey sends | off-site draft | 3 | 2 | 1 | 6 | todo |
+| 42 | PMI one-off competitor pull (max 30 calls, see PLAYBOOK Data budget): keyword gaps for LCB, VIP-Grinders, Coinranking casino pages; crypto casino Telegram channels; sites promoting Stake. Output reports/<date>-pmi-competitors.md | research | 4 | 4 | 1 | 16 | todo, Monday 21 Dec |
+
 Week of 14 Dec: 0 of 4 new pages used.
 Week of 7 Dec: 0 of 4 new pages used.
 Week of 30 Nov: 1 of 4 new pages used (rakeback calculator, 2 Dec).
