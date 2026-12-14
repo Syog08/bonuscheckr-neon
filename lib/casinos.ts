@@ -141,6 +141,7 @@ export async function getAllCasinoReviews(): Promise<
   {
     slug: string;
     casinoName: string;
+    casinoSlug: string;
     score: string;
     verdict: "good" | "fair" | "risky" | "avoid";
     verdictTitle: string;
@@ -149,14 +150,15 @@ export async function getAllCasinoReviews(): Promise<
 > {
   const { data } = await supabase
     .from("casino_reviews")
-    .select("slug, casino_name, score, verdict, verdict_title, verdict_summary")
+    .select("slug, casino_name, casino_slug, score, verdict, verdict_title, verdict_summary")
     .eq("status", "published")
     .eq("noindex", false)
     .order("score", { ascending: false });
 
-  return (data || []).map((r: { slug: string; casino_name: string; score: number; verdict: string; verdict_title: string; verdict_summary: string }) => ({
+  return (data || []).map((r: { slug: string; casino_name: string; casino_slug: string; score: number; verdict: string; verdict_title: string; verdict_summary: string }) => ({
     slug: r.slug,
     casinoName: r.casino_name,
+    casinoSlug: r.casino_slug,
     score: r.score.toFixed(1),
     verdict: r.verdict as "good" | "fair" | "risky" | "avoid",
     verdictTitle: r.verdict_title,

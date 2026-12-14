@@ -11,6 +11,7 @@ import RelatedGuides from "@/components/RelatedGuides";
 import { getGuideBySlug, getAllGuideSlugs } from "@/lib/guides";
 import BonusCalculator from "@/components/BonusCalculator";
 import { GUIDES_WITH_CALCULATOR, isExpiredGapIssue } from "@/lib/seo-overrides";
+import CasinoPicks from "@/components/CasinoPicks";
 
 export async function generateStaticParams() {
   const slugs = await getAllGuideSlugs();
@@ -161,6 +162,11 @@ export default async function GuidePage({
               <BonusCalculator />
             </section>
           )}
+
+          <CasinoPicks
+            title="Casinos whose bonuses pass this test"
+            intro="Our highest scores right now, from the same checks this guide explains."
+          />
 
           <FAQBlock items={guide.faq} />
         </div>

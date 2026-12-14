@@ -1,7 +1,9 @@
 import Link from "next/link";
+import CasinoLogo from "@/components/CasinoLogo";
 
 interface VerdictHeroProps {
   casinoName: string;
+  casinoSlug: string;
   score: string; // "7.9"
   verdict: "good" | "fair" | "risky" | "avoid";
   verdictTitle: string;
@@ -45,15 +47,12 @@ const VERDICT_STYLES = {
 
 export default function CasinoVerdictHero(props: VerdictHeroProps) {
   const style = VERDICT_STYLES[props.verdict];
-  const initial = props.casinoName.charAt(0).toUpperCase();
 
   return (
     <section className="rounded-lg border border-line bg-bg-surface p-5 sm:p-7">
       {/* Top row: casino letter-mark + name + verdict pill */}
       <div className="mb-5 flex flex-wrap items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-md border border-line bg-bg-elevated font-mono text-[18px] font-bold text-fg">
-          {initial}
-        </div>
+        <CasinoLogo casinoSlug={props.casinoSlug} casinoName={props.casinoName} />
         <div className="flex-1">
           <div className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-fg-dim">
             Casino review
