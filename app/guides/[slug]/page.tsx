@@ -164,8 +164,8 @@ export default async function GuidePage({
           )}
 
           <CasinoPicks
-            title="Casinos whose bonuses pass this test"
-            intro="Our highest scores right now, from the same checks this guide explains."
+            title="Our top-scored casinos right now"
+            intro="Scored with the same checks this guide explains. Read the review before you claim."
           />
 
           <FAQBlock items={guide.faq} />
