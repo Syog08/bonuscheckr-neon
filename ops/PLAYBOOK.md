@@ -29,7 +29,7 @@ ops/reports/<date>-<role>.md; the lead turns findings into backlog items.
 | Tech SEO auditor | Mon | Crawl live site: status codes, sitemap vs indexable pages, canonicals, noindex, titles/meta length and duplicates, schema, internal links and orphans, Core Web Vitals hints, broken /go/ links. Also reads the weekly Ahrefs Site Audit email in Sergey's Gmail (search `from:sa@ahrefs.com Bonuscheckr newer_than:8d`, read only, never reply or change mail): health score, errors, new issues. Expected and fine: noindex,follow pages set via the noindex column (Roobet review until refreshed), 301s from the removed Gap issues, /predictions and World Cup pages (13 Dec 2026), 7 reviews with nofollow internal /go/ affiliate links. Anything else new gets a backlog row. Ahrefs API site-audit is not on our plan, and the Ahrefs dashboard needs Sergey's login. | reports/<date>-tech-audit.md |
 | Competitor watcher | Mon | casino.guru, wizardofodds, pokerlistings, lasvegasadvisor, vip-grinders + any new site ranking for our target queries. New pages, new bonus coverage, SERP features, what they lack. | reports/<date>-competitors.md |
 | AI visibility checker | Mon | Runs the 10 locked prompts per "AI search visibility", saves rows to ai_visibility. | numbers for the Monday update |
-| Keyword & SERP researcher | Mon | Refreshes ops/TOPICS.md per the Content pipeline: GSC opportunities, new autocomplete signals, forum questions, SERP check, Semrush within budget. Also runs the decay check. | reports/<date>-keywords.md + TOPICS.md |
+| Keyword & SERP researcher | Mon | Refreshes ops/TOPICS.md per the Content pipeline: GSC opportunities, new autocomplete signals, forum questions, SERP check, Semrush web in Chrome within the weekly cap (never the Semrush API/MCP). Also runs the decay check. | reports/<date>-keywords.md + TOPICS.md |
 | Content strategist + writer | when a page is picked | Brief (intent, angle, outline, unique data), then writes as content-director. Facts verified on casino pages today. | the page |
 | Editor / QA | before every publish | Runs the Content pipeline quality gate checklist. Can block. | pass/fail note in the PR or LOG |
 | Outreach poster | Tue to Fri | Posts 1 helpful forum/Q&A reply per day as BonusCheckr, per the Outreach section. | ops/OUTREACH.md |
@@ -165,7 +165,8 @@ Three parts. Every new page and every refresh goes through all of them.
      real phrasing people type. Read rows with status 'new', set them to 'queued', 'covered' or 'skip'.
   3. **Forum and Quora questions** seen during outreach (log the question URL in TOPICS.md).
   4. **Web search**: People Also Ask and "related searches" for the seed, plus who ranks top 10.
-  5. **Semrush** for volume and difficulty only (see budget below).
+  5. **Volume and difficulty**, only for the top 2 or 3 picks: Semrush web app in Sergey's Chrome (Keyword Overview
+     page, see budget below). If Chrome is not reachable, skip volume: GSC impressions are the demand signal.
 - Score each topic: win chance (1 to 5: weak or forum results in top 10 = high, casino.guru and
   big brands only = low) x demand (1 to 5: volume or impressions) x fit (1 to 5: bonus maths angle,
   links to our calculator or a review with an affiliate link). Keep the top 15 in TOPICS.md.
@@ -200,9 +201,12 @@ Three parts. Every new page and every refresh goes through all of them.
 | Source | Cost | Rule |
 |---|---|---|
 | Search Console, Supabase, autocomplete, web search | free | use freely |
-| Semrush | prepaid units (3,940 left on 27 Nov 2026) | max 250 units per week: `phrase_these` (10/keyword) for volume, `phrase_kdi` (50/keyword) only for the top 2 picks. Never `phrase_questions` or `phrase_related` (40/row). Stop at 1,000 units left and tell Sergey. |
+| Semrush API / MCP | **0 API units since 14 Dec 2026, no top-up (Sergey: no spend)** | **Never call the Semrush MCP tools.** They fail at 0 units. |
+| Semrush web app (Sergey's Chrome, logged in; Sergey's idea 14 Dec 2026) | included in his web plan | Extra source only. Max 10 lookups per week, Mondays in the 10:00 Malta window, one tab, human pace (open the page, read with get_page_text, wait between lookups). Use Keyword Overview (`semrush.com/analytics/keywordoverview/?q=<kw>&db=us`) for volume, KD and variations, or Domain Overview for one competitor. No exports, no bulk analysis, no scripts that loop pages. Stop at any limit message, CAPTCHA or login page and log it. |
+| Ahrefs Webmaster Tools (web, Sergey's Chrome, project 9939326) | free for our verified site | Site Explorer on bonuscheckr.com only: backlinks and referring domains (monthly check), site audit issues. The Ahrefs API/MCP is 'Insufficient plan' except public domain rating: don't call other endpoints. Free keyword generator on ahrefs.com is a fallback for ideas. |
+| Bing Webmaster Tools | free | Not set up yet. If Sergey adds the site (import from GSC), read Bing keywords and backlinks monthly. |
 | Ahrefs | free plan, 0 units | only free tools (public domain rating). Don't call paid endpoints. |
-| Apify (scraping casino T&C pages) | paid credits | not used. Ask Sergey before any run. |
+| Apify | free monthly credit only | Only if a scrape is really needed and nothing free works. Ask Sergey first. Never paid credits. |
 
 ## Bonus data (all channels, Sergey's ask 12 Dec 2026)
 We collect our own bonus facts. Every channel uses the same data, and every value keeps its source.

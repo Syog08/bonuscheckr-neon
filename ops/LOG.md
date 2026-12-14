@@ -124,3 +124,4 @@
 - Did: /guides revalidates hourly, title trimmed to 50 chars (PR). Free-spins title test. 3 short meta descriptions rewritten and best-slots title trimmed (DB). Backlog #30 to #37 added.
 - Bonus notes: 7 published in the last 7 days (Telegram run).
 - Next: Tue Quora. #33 Duelbits status note, #35 Shuffle verified terms, #34 indexing check.
+- Update 14 Dec 11:50 UTC: Sergey confirmed no Semrush spend. Engine moved off the Semrush API: playbook now says never call the Semrush MCP. Tested free/no-spend sources in Chrome: Semrush web app works (Keyword Overview showed "stake monthly bonus" US 590, KD 55, variation "stake monthly bonus calculator" 880), capped at 10 lookups a week at human pace. Ahrefs Webmaster Tools works in the web app for our site (DR 0.3, 902 referring domains, 62% nofollow, mostly low-quality), but the Ahrefs API says Insufficient plan. Main sources stay GSC, autocomplete and web search.
