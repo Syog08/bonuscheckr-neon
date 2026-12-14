@@ -7,7 +7,8 @@ telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
 ## Standing rules (Sergey, 11 Dec 2026)
 - Posts publish WITHOUT Sergey's approval. telegram-content-reviewer is the gate.
 - No affiliate links in Telegram until Sergey joins programs (trigger: ~300 subs or 100 analyses/week).
-- No spend. Never use PMI / PartnerMatrix data.
+- No spend.
+- PMI MCP is allowed (Sergey, 14 Dec 2026: no conflict issue, the limit is query volume). Use it only in the Monday review, max 10 calls a week, check get_usage first. Uses: find and vet crypto casino Telegram channels for cross-promo (list/compare_telegram_channels, get_telegram_insights), and bonus leads from their posts (list_telegram_messages). PMI data is a lead, never a verdict source: verdict numbers still come from the casino's own T&C.
 - No daily messages to Sergey. Short notes go into the Mon/Thu update. Ping only for issues that need him.
 
 ## Plumbing (PR: Telegram engine)
