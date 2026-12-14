@@ -34,6 +34,15 @@
 | 28 | Fact-consistency sweep: compare every guide's casino claims with the review terms_data (Shuffle, Wild.io, Duelbits contradictions found 9 Dec) | quality | 4 | 4 | 2 | 8 | in progress. 11 Dec: bonus-only-vs-deposit guide no longer claims Stake/Cloudbet apply bonus-only wagering on a match (they have no match). Open: sticky guide Duelbits row says "paid as cash in past versions (check live terms)" and min deposit $20 vs review "no minimum": verify on duelbits.com, then fix |
 | 27 | Burst clicks with a referer (3+ clicks on /go/ within 60s from different countries) still look like bots. Flag them in reporting (SQL rule) or mark is_bot in /go/ | tech | 2 | 4 | 1 | 8 | done 11 Dec as a reporting SQL rule (PLAYBOOK Known context). DB trigger drafted, waits for a person to approve the migration |
 | 29 | Page-level GSC data: gsc_daily drops anonymised queries; store date+page totals | tech | 3 | 5 | 1 | 15 | done 10 Dec (PR #60, table gsc_pages) |
+| 30 | /guides hub linked the 12 removed Gap issues (static page, no revalidate) | tech | 4 | 5 | 1 | 20 | done 14 Dec (revalidate 3600, title trimmed) |
+| 31 | Short meta descriptions (max-bet 111, best-slots 114, EV 116), best-slots title 61 | on-page | 2 | 3 | 1 | 6 | done 14 Dec (DB) |
+| 32 | Free-spins quick win still 0 clicks (247 impr, pos 4.9, 14d): title test "What Are Free Spins in Casinos? Real Value vs Bonus Cash" | CTR fix | 3 | 3 | 1 | 9 | done 14 Dec (override + DB). Recheck 28 Dec |
+| 33 | Duelbits was hacked (~$7M, 24 Sep, relaunched 27 Sep per VIP-Grinders/ForkLog). Our review says nothing. Verify status on duelbits.com, add a dated note | trust | 4 | 3 | 1 | 12 | todo, next |
+| 34 | Indexing check: /guides/bonus-time-limits (88 impr to 5 Dec, 0 since), /tools/rakeback-calculator (0 impr in 12 days), Wild.io impressions falling | tech | 3 | 3 | 1 | 9 | todo |
+| 35 | Shuffle: casino.org and TheSpike disagree on terms; settle from our T&C read (bonus_snapshots id 87), add a dated "verified terms" line | refresh | 3 | 4 | 1 | 12 | todo |
+| 36 | Copy seo-overrides titles/descriptions into DB for wagering and sticky guides (DB 81 and 68 chars) | hygiene | 2 | 4 | 1 | 8 | todo |
+| 37 | BC.Game rakeback section (TOPICS #1 now, score 60) with rakeback calculator link, terms from bc.game today | refresh | 4 | 3 | 2 | 6 | todo |
+Week of 14 Dec: 0 of 4 new pages used.
 Week of 7 Dec: 0 of 4 new pages used.
 Week of 30 Nov: 1 of 4 new pages used (rakeback calculator, 2 Dec).
 

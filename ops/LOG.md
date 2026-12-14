@@ -113,3 +113,14 @@
 - Content: Shuffle review still said "6.8/10, Fair" in the body while the score is 4.6. Rewrote the verdict section, meta title/description, cons and FAQ. good-vs-bad guide listed Shuffle 6.8. Shuffle review and wagering guide said the market average is 25-30x; our T&C data (15 casinos) says 30x-40x, 40x most common. All fixed in Supabase.
 - Stale pages set noindex (stay live, out of sitemap): Roobet Drops & Wins review (last checked April, live promo page shows a different offer), World Cup 2026 sportsbooks guide (event over), Cloudbet Pulse vs The Gap (predictions leftover). Delete/redirect is Sergey's call.
 - Code (PR #78): noindex column now means live + robots noindex (before: 404). Homepage lists rated casinos with scores. /casinos got a "How we score" block. Hub titles clearer. Replaced the "No affiliate bias" claim.
+
+## Day 13, Mon 14 Dec 2026 (weekly run)
+- Data: heartbeat 11 Dec ok. Prod READY (#79). GSC newest 12 Dec. 7d: 6 clicks / 1,358 impr / pos 16.6 (prev 7d 3 / 1,392 / 22.8). 28d: 14 clicks / 4,558 impr / pos 20.3 (prev 28d 31 / 5,355 / 13.7). Dec so far 8 clicks. Alarm still on (28d), but the last 7 days look like early recovery from the November core update. Recheck 23 Dec.
+- Affiliate clicks 7d, real by the burst rule: 12 (Wild.io 3, Stake 2, Duelbits 2, Cloudbet 2, Roobet, BC.Game, Shuffle).
+- Stake referrals (campaign J7JXsz6z): 0 referred users, 0 FTD.
+- AI visibility (proxy): web 0/10 (same), Perplexity 2/10 (was 0): prompt 7 (cancel a bonus) and prompt 9 (free spins vs bonus money), both cited first.
+- Team reports: ops/reports/2026-12-14-tech-audit.md, -competitors.md, -keywords.md. TOPICS.md refreshed (15 rows). Semrush: every report says the account has no API units left (was 3,790 on 30 Nov); needs Sergey.
+- Key findings: /guides hub still linked the 12 removed Gap issues (static page). Ahrefs 8 Dec crawl: health 100, 0 errors. Duelbits hack (24 Sep) not mentioned on our review. Shuffle terms differ between casino.org and TheSpike. Free-spins query still 0 clicks. bonus-time-limits lost all impressions after 5 Dec, rakeback calculator has none.
+- Did: /guides revalidates hourly, title trimmed to 50 chars (PR). Free-spins title test. 3 short meta descriptions rewritten and best-slots title trimmed (DB). Backlog #30 to #37 added.
+- Bonus notes: 7 published in the last 7 days (Telegram run).
+- Next: Tue Quora. #33 Duelbits status note, #35 Shuffle verified terms, #34 indexing check.
