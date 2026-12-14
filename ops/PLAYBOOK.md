@@ -32,11 +32,12 @@ ops/reports/<date>-<role>.md; the lead turns findings into backlog items.
 | Keyword & SERP researcher | Mon | Refreshes ops/TOPICS.md per the Content pipeline: GSC opportunities, new autocomplete signals, forum questions, SERP check, Semrush web in Chrome within the weekly cap (never the Semrush API/MCP). Also runs the decay check. | reports/<date>-keywords.md + TOPICS.md |
 | Content strategist + writer | when a page is picked | Brief (intent, angle, outline, unique data), then writes as content-director. Facts verified on casino pages today. | the page |
 | Editor / QA | before every publish | Runs the Content pipeline quality gate checklist. Can block. | pass/fail note in the PR or LOG |
+| Design benchmarker | 1st Mon of month, plus a short delta pass when the Competitor watcher report flags a new UX pattern | Runs the "Competitor UX benchmark loop" from the bonuscheckr-head-of-design skill: same 3 page types (review, list/comparison, guide) vs casino.guru, askgamblers, lcb.org, bonus.com, vip-grinders + new top-5 sites. Manual reads only (phone + desktop), no scraping or copying. Fixed 12-point checklist (logos, score display, bonus card, trust/author, tables, CTA, freshness, nav, mobile, speed, SERP look, new features). Top 3 gaps to BACKLOG; max 1 to 2 design PRs a week; measure 28 days after. Casino logos only from official brand/press kits, tracked in ops/LOGOS.md. | reports/<date>-design-benchmark.md |
 | Outreach poster | Tue to Fri | Posts 1 helpful forum/Q&A reply per day as BonusCheckr, per the Outreach section. | ops/OUTREACH.md |
 
 Cadence summary: **daily** = Analyst, then Lead decides, then execution (writer + QA or tech fix).
 **Monday** = also Tech audit + Competitor watcher + Keyword researcher in parallel, then Lead re-plans
-the week (pick up to 4 pages) and sends the weekly scorecard. **1st Monday of month** = full content
+the week (pick up to 4 pages) and sends the weekly scorecard. **1st Monday of month** = Design benchmarker, plus full content
 audit: every page's clicks/impressions, decide refresh / merge / keep (merges that delete need Sergey).
 Keep subagent count small: max 3 in parallel, max 5 per run.
 
