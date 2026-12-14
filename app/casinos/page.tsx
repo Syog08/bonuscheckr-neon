@@ -3,6 +3,8 @@ import { social } from "@/lib/og";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllCasinoReviews } from "@/lib/casinos";
+import { brandFor } from "@/lib/casino-brand";
+import CasinoLogo from "@/components/CasinoLogo";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -47,58 +49,84 @@ export default async function CasinosIndexPage() {
           <p className="mb-7 text-[14px] leading-[1.6] text-fg-muted sm:text-[15px]">
             Good, fair, risky, or avoid. Every verdict is based on the terms that actually decide whether you walk away with money. No 8/10 for everyone.
           </p>
+          <p className="-mt-4 mb-6 text-[12px] text-fg-dim">
+            Ranked by score. Claim links are sponsored; they never change a score. 18+.
+          </p>
 
           {reviews.length === 0 ? (
             <div className="rounded-md border border-line bg-bg-surface p-5 text-[14px] text-fg-muted">
               Reviews are being migrated. Check back shortly.
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {reviews.map((r) => {
+            <ol className="flex flex-col gap-3">
+              {reviews.map((r, i) => {
                 const pill = VERDICT_PILL[r.verdict];
+                const brand = brandFor(r.casinoSlug);
+                const recommend = r.verdict === "good" || r.verdict === "fair";
                 return (
-                  <Link
+                  <li
                     key={r.slug}
-                    href={`/casinos/${r.slug}`}
-                    className="block rounded-md border border-line bg-bg-surface p-[14px] transition-colors hover:border-line-strong"
+                    className="rounded-lg border border-line bg-bg-surface p-[14px] sm:p-4"
                   >
-                    <div className="mb-[10px] flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-[8px]">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-md border border-line bg-bg-elevated font-mono text-[13px] font-bold text-fg">
-                          {r.casinoName.charAt(0).toUpperCase()}
-                        </div>
-                        <div>
-                          <div className="text-[14px] font-semibold text-fg sm:text-[15px]">
-                            {r.casinoName}
+                    <div className="flex items-start gap-3">
+                      <span className="w-4 shrink-0 pt-[10px] text-center font-mono text-[12px] text-fg-dim">{i + 1}</span>
+                      <CasinoLogo casinoSlug={r.casinoSlug} casinoName={r.casinoName} />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <Link href={`/casinos/${r.slug}`} className="text-[15px] font-semibold text-fg hover:underline sm:text-[16px]">
+                              {r.casinoName}
+                            </Link>
+                            <div
+                              className={`ml-2 inline-flex items-center gap-[5px] rounded-full border ${pill.border} ${pill.bg} px-[7px] py-[2px] align-middle font-mono text-[9px] font-semibold uppercase tracking-[0.06em] ${pill.text}`}
+                            >
+                              {pill.label}
+                            </div>
                           </div>
-                          <div
-                            className={`mt-[2px] inline-flex items-center gap-[5px] rounded-full border ${pill.border} ${pill.bg} px-[7px] py-[2px] font-mono text-[9px] font-semibold uppercase tracking-[0.06em] ${pill.text}`}
-                          >
-                            <span
-                              className={`h-[4px] w-[4px] rounded-full ${
-                                r.verdict === "good"
-                                  ? "bg-accent"
-                                  : r.verdict === "fair"
-                                    ? "bg-warning"
-                                    : "bg-danger"
-                              }`}
-                              aria-hidden="true"
-                            />
-                            {pill.label}
+                          <div className={`font-mono text-[22px] font-bold leading-none ${pill.text}`}>
+                            {r.score}
+                            <span className="text-[11px] font-medium text-fg-dim">/10</span>
                           </div>
                         </div>
-                      </div>
-                      <div className={`font-mono text-[20px] font-bold ${pill.text}`}>
-                        {r.score}
+                        {brand && (
+                          <>
+                            <div className="mt-[6px] text-[14px] font-medium text-fg">{brand.offer}</div>
+                            <ul className="mt-[6px] flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-fg-muted sm:text-[13px]">
+                              {brand.facts.map((f) => (
+                                <li key={f} className="flex items-center gap-[6px]">
+                                  <span className="h-[4px] w-[4px] rounded-full bg-fg-dim" aria-hidden="true" />
+                                  {f}
+                                </li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                        <div className="mt-[6px] text-[12px] leading-[1.45] text-fg-dim sm:text-[13px]">{r.verdictTitle}</div>
                       </div>
                     </div>
-                    <div className="text-[12px] leading-[1.45] text-fg-muted sm:text-[13px]">
-                      {r.verdictTitle}
+                    <div className="mt-3 flex gap-2 sm:ml-[108px]">
+                      <Link
+                        href={`/casinos/${r.slug}`}
+                        className="flex-1 rounded-md border border-line px-3 py-[9px] text-center text-[13px] font-medium text-fg-muted hover:border-line-strong hover:text-fg sm:flex-none sm:px-4"
+                      >
+                        {recommend ? "Read review" : "Why we say avoid"}
+                      </Link>
+                      {recommend && (
+                        <Link
+                          prefetch={false}
+                          href={`/go/${r.slug}`}
+                          rel="sponsored nofollow noopener"
+                          target="_blank"
+                          className="flex-1 rounded-md bg-accent px-3 py-[9px] text-center text-[13px] font-semibold text-bg-base hover:bg-accent-hover sm:flex-none sm:px-4"
+                        >
+                          Claim at {r.casinoName} →
+                        </Link>
+                      )}
                     </div>
-                  </Link>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
           )}
 
           <div className="mt-8 rounded-md border border-line bg-bg-surface p-5">

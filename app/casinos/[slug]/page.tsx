@@ -11,6 +11,7 @@ import StickyAffiliateCTA from "@/components/StickyAffiliateCTA";
 import Link from "next/link";
 import { getCasinoReviewBySlug, getAllCasinoReviewSlugs } from "@/lib/casinos";
 import BonusWatch from "@/components/BonusWatch";
+import CasinoPicks from "@/components/CasinoPicks";
 import { getBonusWatch } from "@/lib/bonus-data";
 
 export async function generateStaticParams() {
@@ -39,13 +40,6 @@ export async function generateMetadata({
     ...social(review.metaTitle, review.metaDescription, url, "article"),
   };
 }
-
-const VERDICT_PILL: Record<string, { bg: string; border: string; text: string; dot: string }> = {
-  good: { bg: "bg-accent-tint", border: "border-accent-ring", text: "text-accent", dot: "bg-accent" },
-  fair: { bg: "bg-[#2a1f0a]", border: "border-[#5a4a1f]", text: "text-warning", dot: "bg-warning" },
-  risky: { bg: "bg-[#2a1410]", border: "border-[#6a2a26]", text: "text-danger", dot: "bg-danger" },
-  avoid: { bg: "bg-danger-dim", border: "border-danger", text: "text-danger", dot: "bg-danger" },
-};
 
 export default async function CasinoReviewPage({
   params,
@@ -144,6 +138,7 @@ export default async function CasinoReviewPage({
           {/* Verdict hero */}
           <CasinoVerdictHero
             casinoName={review.casinoName}
+            casinoSlug={review.casinoSlug}
             score={review.score}
             verdict={review.verdict}
             verdictTitle={review.verdictTitle}
@@ -158,6 +153,15 @@ export default async function CasinoReviewPage({
           <TermsAtGlance terms={review.termsData} />
 
           {watch && <BonusWatch watch={watch} termsChecked={review.lastUpdated} />}
+
+          {(review.verdict === "avoid" || review.verdict === "risky") && (
+            <CasinoPicks
+              title="Better options right now"
+              intro={`We would not claim this ${review.casinoName} offer. These scored higher on the same test.`}
+              excludeSlug={review.slug}
+              minScore={Number(review.score)}
+            />
+          )}
 
           {/* Bonus-mechanics contextual link — strong internal signal into the two pillar guides */}
           <div className="my-5 rounded-md border border-line bg-bg-surface px-[14px] py-[12px] text-[13px] leading-[1.55] text-fg-muted sm:text-[14px]">
@@ -196,39 +200,14 @@ export default async function CasinoReviewPage({
         </div>
       </article>
 
-      {/* Related reviews */}
-      <section className="border-t border-line bg-bg-subtle px-4 py-9 sm:px-6">
+      {/* Try these instead */}
+      <section className="border-t border-line bg-bg-subtle px-4 py-2 sm:px-6">
         <div className="mx-auto max-w-[820px]">
-          <div className="mb-4 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-fg-dim sm:text-[11px] sm:tracking-[0.12em]">
-            Other casino reviews
-          </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {review.related.map((r) => {
-              const pill = VERDICT_PILL[r.verdict];
-              return (
-                <Link
-                  key={r.slug}
-                  href={`/casinos/${r.slug}`}
-                  className="block rounded-md border border-line bg-bg-surface p-4 transition-colors hover:border-line-strong"
-                >
-                  <div className="mb-[8px] flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-[8px]">
-                      <div className="flex h-7 w-7 items-center justify-center rounded-md border border-line bg-bg-elevated font-mono text-[12px] font-bold text-fg">
-                        {r.casinoName.charAt(0)}
-                      </div>
-                      <div className="text-[14px] font-semibold text-fg">
-                        {r.casinoName}
-                      </div>
-                    </div>
-                    <div className={`font-mono text-[14px] font-bold ${pill.text}`}>
-                      {r.score}
-                    </div>
-                  </div>
-                  <div className="text-[12px] leading-[1.4] text-fg-dim">{r.blurb}</div>
-                </Link>
-              );
-            })}
-          </div>
+          <CasinoPicks
+            title={review.verdict === "good" ? "Compare with other top scores" : "Try these instead"}
+            intro="Other casinos we scored on the same bonus test, highest first."
+            excludeSlug={review.slug}
+          />
         </div>
       </section>
 
