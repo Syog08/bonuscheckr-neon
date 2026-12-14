@@ -47,3 +47,4 @@ telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
 
 ## Log
 - 2026-12-13 (Sun, Sergey asked): first verdict post, Sportsbet.io casino welcome 100% up to 300 USDT, SKIP 4.8, msg 13. Reviewer: REJECT on Shuffle (welcome offer not on shuffle.com today), FIX on Sportsbet.io applied. Chrome reads of 7 casinos done (rows 89-95); Coins.Game sign-up free spins gone from page text.
+- 2026-12-14 (Mon): Wild.io "350% welcome package" (really 120% + 110% + 120%, 40x bonus, 7 days, 5 USDT max bet), SKIP 4.8, tg_posts id 2, queued for 10:30 UTC cron. Reviewer: APPROVE, optional fairness line applied. Chrome reads of 7 casinos done (rows 127-133); Coins.Game "100 FS Register" back in page text. Bonus notes: 0 today.
