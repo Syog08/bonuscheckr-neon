@@ -4,12 +4,15 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { getAllGuides } from "@/lib/guides";
 
+// Rebuild hourly so removed or noindexed guides drop off the hub without a redeploy.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
-  title: "Casino Bonus Guides: Wagering, Sticky Bonuses, EV | BonusCheckr",
+  title: "Casino Bonus Guides: Wagering, Sticky Bonuses, EV",
   description:
     "Guides on casino bonus terms, wagering requirements, and how to spot a bad deal. Written for crypto and offshore casino players.",
   alternates: { canonical: "https://bonuscheckr.com/guides" },
-  ...social("Casino Bonus Guides: Wagering, Sticky Bonuses, EV | BonusCheckr", "Guides on casino bonus terms, wagering requirements, and how to spot a bad deal. Written for crypto and offshore casino players.", "https://bonuscheckr.com/guides"),
+  ...social("Casino Bonus Guides: Wagering, Sticky Bonuses, EV", "Guides on casino bonus terms, wagering requirements, and how to spot a bad deal. Written for crypto and offshore casino players.", "https://bonuscheckr.com/guides"),
 };
 
 export default async function GuidesIndexPage() {

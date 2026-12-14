@@ -26,7 +26,7 @@ export const GUIDE_SEO_OVERRIDES: Record<string, Override> = {
   },
   // Query: "what are free spins in casinos" (93 impr, pos 6.2).
   "free-spins-vs-bonus-money": {
-    metaTitle: "What Are Free Spins in Casinos? vs Bonus Money (With Maths)",
+    metaTitle: "What Are Free Spins in Casinos? Real Value vs Bonus Cash",
     metaDescription:
       "Free spins are casino-paid slot spins at a fixed bet. 100 spins at $0.10 return about $9.60 before wagering. See when bonus money is the better deal.",
   },
