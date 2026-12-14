@@ -35,7 +35,7 @@ export const CASINO_BRANDS: Record<string, CasinoBrand> = {
   },
   shuffle: {
     logo: "/logos/shuffle.svg",
-    offer: "100% up to $1,000",
+    offer: "100% up to $1,000, no longer shown on the site (13 Dec)",
     facts: ["35x on deposit + bonus", "$10 max bet"],
   },
 };
