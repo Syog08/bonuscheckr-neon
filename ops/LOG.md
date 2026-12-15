@@ -125,3 +125,11 @@
 - Bonus notes: 7 published in the last 7 days (Telegram run).
 - Next: Tue Quora. #33 Duelbits status note, #35 Shuffle verified terms, #34 indexing check.
 - Update 14 Dec 11:50 UTC: Sergey confirmed no Semrush spend. Engine moved off the Semrush API: playbook now says never call the Semrush MCP. Tested free/no-spend sources in Chrome: Semrush web app works (Keyword Overview showed "stake monthly bonus" US 590, KD 55, variation "stake monthly bonus calculator" 880), capped at 10 lookups a week at human pace. Ahrefs Webmaster Tools works in the web app for our site (DR 0.3, 902 referring domains, 62% nofollow, mostly low-quality), but the Ahrefs API says Insufficient plan. Main sources stay GSC, autocomplete and web search.
+
+## Day 14, Tue 15 Dec 2026
+- Data: heartbeat 14 Dec ok. GSC newest 12 Dec (no new days). Not-bot clicks last 24h: 11 (before burst filter).
+- Did: backlog #34 indexing check. /guides/bonus-time-limits and /tools/rakeback-calculator both 200, self canonical, no noindex, in sitemap. Not technical.
+- Did: refreshed /guides/bonus-time-limits (lost all impressions after 5 Dec, content from May with a UK example). New quick answer, a table of time limits at 7 crypto casinos from our own T&C reads (bonus_snapshots, 9 and 12 Dec, dated on the page), per-day wagering maths, calculator link. New title (54) and description (156). Reviews agree (Wild.io 40x/7 days, Shuffle 35x D+B).
+- #33 Duelbits: news confirms the ~$7M hack (24 Sep) and the relaunch (ForkLog, CCN, LCB). Waiting for a duelbits.com read in Chrome before adding a note.
+- Outreach skipped: Chrome not reachable (extension not connected). Quora slot moves to Thursday.
+- Next: Wed Bitcointalk. #33 Duelbits note, #35 Shuffle verified terms.
