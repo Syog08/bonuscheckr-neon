@@ -37,8 +37,8 @@
 | 30 | /guides hub linked the 12 removed Gap issues (static page, no revalidate) | tech | 4 | 5 | 1 | 20 | done 14 Dec (revalidate 3600, title trimmed) |
 | 31 | Short meta descriptions (max-bet 111, best-slots 114, EV 116), best-slots title 61 | on-page | 2 | 3 | 1 | 6 | done 14 Dec (DB) |
 | 32 | Free-spins quick win still 0 clicks (247 impr, pos 4.9, 14d): title test "What Are Free Spins in Casinos? Real Value vs Bonus Cash" | CTR fix | 3 | 3 | 1 | 9 | done 14 Dec (override + DB). Recheck 28 Dec |
-| 33 | Duelbits was hacked (~$7M, 24 Sep, relaunched 27 Sep per VIP-Grinders/ForkLog). Our review says nothing. Verify status on duelbits.com, add a dated note | trust | 4 | 3 | 1 | 12 | todo, next |
-| 34 | Indexing check: /guides/bonus-time-limits (88 impr to 5 Dec, 0 since), /tools/rakeback-calculator (0 impr in 12 days), Wild.io impressions falling | tech | 3 | 3 | 1 | 9 | todo |
+| 33 | Duelbits was hacked (~$7M, 24 Sep, relaunched 27 Sep per VIP-Grinders/ForkLog). Our review says nothing. Verify status on duelbits.com, add a dated note | trust | 4 | 3 | 1 | 12 | todo, next. 15 Dec: news confirms hack and relaunch (ForkLog, CCN, LCB). Chrome not reachable, so duelbits.com not checked yet |
+| 34 | Indexing check: /guides/bonus-time-limits (88 impr to 5 Dec, 0 since), /tools/rakeback-calculator (0 impr in 12 days), Wild.io impressions falling | tech | 3 | 3 | 1 | 9 | done 15 Dec: both pages 200, self canonical, no noindex, in sitemap. Not a tech issue. bonus-time-limits was stale (May, UK £ example): refreshed with quick answer + time-limit table for 7 crypto casinos from our T&C reads. Rakeback calculator: wait for links/impressions |
 | 35 | Shuffle: casino.org and TheSpike disagree on terms; settle from our T&C read (bonus_snapshots id 87), add a dated "verified terms" line | refresh | 3 | 4 | 1 | 12 | todo |
 | 36 | Copy seo-overrides titles/descriptions into DB for wagering and sticky guides (DB 81 and 68 chars) | hygiene | 2 | 4 | 1 | 8 | todo |
 | 37 | BC.Game rakeback section (TOPICS #1 now, score 60) with rakeback calculator link, terms from bc.game today | refresh | 4 | 3 | 2 | 6 | todo |
