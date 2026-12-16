@@ -4,8 +4,7 @@
 // - Both links carry data-tg-placement; OutboundTracker sends a Vercel "telegram_click" event
 //   with target (channel|bot) and placement, so channel joins from the site are countable too
 //   (t.me channel links cannot carry a start param).
-const CHANNEL_URL = "https://t.me/BonusCheckr";
-const BOT_URL = "https://t.me/BonusCheckrBot";
+import { TG_CHANNEL_URL as CHANNEL_URL, TG_BOT_URL as BOT_URL } from "@/lib/tg-links";
 
 // Telegram start params: A-Z a-z 0-9 _ - only, max 64 chars.
 export function tgStartParam(kind: "review" | "guide", slug: string): string {

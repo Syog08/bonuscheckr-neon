@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import TelegramAnalyserCTA from "@/components/TelegramAnalyserCTA";
 import LiveVerdictCard from "./LiveVerdictCard";
 import { track } from "@vercel/analytics";
 
@@ -140,6 +141,7 @@ export default function BonusAnalyser() {
         </p>
       )}
       {result && <LiveVerdictCard result={result} />}
+      {result && !isExample && <TelegramAnalyserCTA verdict={result.verdictType} />}
     </div>
   );
 }
