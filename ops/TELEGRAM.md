@@ -29,6 +29,19 @@ telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
 - The dashboard section "Website vs Telegram" flags: Telegram-only promo, Mismatch (same kind of offer, different numbers), Announced, not yet on site (posted after the last website check). On a mismatch, re-read the T&C in Chrome before writing.
 - Every channel post is stored in full; the dashboard tags it Bonus or Other.
 
+## Distribution (free growth only, Sergey's OK 16 Dec 2026; paid tests revisit ~8 Jan)
+| Source | Link | How it is counted |
+|---|---|---|
+| Every casino review and guide | components/TelegramAlertsBox.tsx: "Join the channel" + "Check a bonus in the bot" | Bot: start param `web_r_<slug>` (review) / `web_g_<slug>` (guide) in tg_events. Both buttons: Vercel custom event `telegram_click` (target channel/bot, placement kind:slug) |
+| Site footer | t.me/BonusCheckr | Vercel `outbound_click` host t.me |
+| Forum/Q&A posts | Bot `start=out_<quora|btt>_<yyyymmdd>` or channel, rules in PLAYBOOK "Outreach" | tg_events / none for channel |
+| Channel posts | Bot `start=p_<casino>_<yyyymmdd>` | tg_events |
+
+Monday review: count `telegram_click` by placement (Vercel Analytics > Events) and tg_events
+starts by param prefix (web_, out_, p_). Channel joins themselves are only visible as the
+subscriber count (tg_health.details.subscribers, daily from the health cron). Kill or move the box if it gets under
+0.2% of review/guide views clicking after 4 weeks.
+
 ## Daily run (workdays)
 1. Health: read latest tg_health. analyser_ok false, or no row in 26h: fix it (telegram-bot-owner). If users were affected over a day, tell Sergey.
 2. Sources: if bonus_sources has under 25 active rows, add verified promo/terms URLs (open each in Chrome first). If you added sources and the newest bonus_snapshots row is older than today, start one collection: Vercel > bonuscheckr-neon > Settings > Cron Jobs > /api/telegram/bonus-watch > Run (Sergey's Chrome). New pages need a baseline before changes can show.

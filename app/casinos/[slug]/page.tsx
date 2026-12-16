@@ -18,6 +18,7 @@ import { extractToc } from "@/lib/toc";
 import { getBonusWatch } from "@/lib/bonus-data";
 import LicenceCheck from "@/components/LicenceCheck";
 import { getLicence } from "@/lib/licences";
+import TelegramAlertsBox from "@/components/TelegramAlertsBox";
 
 export async function generateStaticParams() {
   const slugs = await getAllCasinoReviewSlugs();
@@ -216,6 +217,7 @@ export default async function CasinoReviewPage({
 
           {bodyAfterCTA && <MarkdownRenderer content={bodyAfterCTA} />}
 
+          <TelegramAlertsBox kind="review" slug={review.slug} casinoName={review.casinoName} />
         </div>
       </article>
 

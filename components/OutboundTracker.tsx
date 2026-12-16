@@ -17,6 +17,15 @@ export default function OutboundTracker() {
         return;
       }
       if (url.hostname === window.location.hostname) return;
+      const tgTarget = a.getAttribute("data-tg-target");
+      if (tgTarget) {
+        track("telegram_click", {
+          target: tgTarget,
+          placement: a.getAttribute("data-tg-placement") || "unknown",
+          page: window.location.pathname,
+        });
+        return;
+      }
       const isAffiliate = (a.getAttribute("rel") || "").includes("sponsored");
       track(isAffiliate ? "affiliate_click" : "outbound_click", {
         host: url.hostname.replace(/^www\./, ""),
