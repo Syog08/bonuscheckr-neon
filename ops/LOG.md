@@ -142,3 +142,4 @@
 - #35 Shuffle closed: the 13 Dec dated update on the review already settles the terms.
 - Outreach skipped: Sergey's Chrome is logged out of Bitcointalk again ("Welcome, Guest"), fourth time. Told Sergey.
 - Next: Thu Quora + Thursday update. If Duelbits welcome stays absent, rewrite the review (rakeback/VIP angle) and fix the good-vs-bad and wagering guide mentions.
+- Update 16 Dec 10:35 UTC: Sergey logged back in. Posted Bitcointalk reply 5 (no link) in topic 5602752 "Are Online Casinos Competing Through Better Games or Better Promotions?": promo headline vs value maths (35x D+B match, rakeback, wager-free spins), 3 checks.
