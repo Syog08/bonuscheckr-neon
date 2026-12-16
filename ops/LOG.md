@@ -133,3 +133,12 @@
 - #33 Duelbits: news confirms the ~$7M hack (24 Sep) and the relaunch (ForkLog, CCN, LCB). Waiting for a duelbits.com read in Chrome before adding a note.
 - Outreach skipped: Chrome not reachable (extension not connected). Quora slot moves to Thursday.
 - Next: Wed Bitcointalk. #33 Duelbits note, #35 Shuffle verified terms.
+
+## Day 15, Wed 16 Dec 2026
+- Data: heartbeat 15 Dec ok. GSC newest 14 Dec. 7d: 6 clicks / 1,651 impr / pos 15.4 (prev 7d 3 / 1,339 / 23.2). 28d: 15 clicks / 4,898 impr / pos 19.8 (prev 28d 29 / 5,287 / 13.9). Dec so far 9. Alarm still on (28d), but 7d impressions +23% and position 23 to 15: recovery from the November core update continues. Recheck 23 Dec.
+- Not-bot clicks last 24h: 3. No changed bonus snapshots, no new bonus notes.
+- Did: #33 Duelbits. Read duelbits.com in Chrome: live, Curaçao licence 365/JAZ. Public promo pages list holiday prize drops, challenges, VIP club and 2 sports promos, but no 500 free spins welcome and no $100 free bet (sportsbook lobby: "no available promotions"). Added a dated status note at the top of the review (hack Sep 2026, relaunch, offer not listed on 16 Dec, check your account first).
+- Did: #28 sticky guide Duelbits row no longer claims "paid as cash" or a $20 min deposit; says not listed on public promo pages on 16 Dec.
+- #35 Shuffle closed: the 13 Dec dated update on the review already settles the terms.
+- Outreach skipped: Sergey's Chrome is logged out of Bitcointalk again ("Welcome, Guest"), fourth time. Told Sergey.
+- Next: Thu Quora + Thursday update. If Duelbits welcome stays absent, rewrite the review (rakeback/VIP angle) and fix the good-vs-bad and wagering guide mentions.
