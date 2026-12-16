@@ -250,6 +250,21 @@ Full website-vs-Telegram rules: ops/TELEGRAM.md "Website vs Telegram". Short ver
 - Every casino with a review needs a `terms` source (its bonus T&C URL) in `bonus_sources`, not only the promo page: promo pages rarely show wagering, so most `facts.wagering` are empty today.
 - Then grow T&C coverage toward 25 casinos so data-led guides and tables become possible.
 
+## Licence checks (Sergey's OK 16 Dec 2026)
+Every review shows a "Licence check" box from Supabase `casino_licences` (one row per casino_slug, public read).
+- **Source = the regulator's own page, reached by clicking the seal on the casino's own site** (Chrome). Curaçao: `cga.cw/register/verify/<OGL number>` shows holder, status, issued date and approved domains. Anjouan: `verification.anjouangamingboard.org/validate` (only works from a fresh seal click). MGA/UKGC: their public registers. The casino's footer text alone is never enough: then status = `not_verified` and the note says why.
+- Status: `verified` (granted/valid), `listed` (on the register but "assessment in progress"), `not_verified`, `revoked`. Store `register_status` exactly as the regulator shows it. Notes are our words, short, and say what it means for the player.
+- **Weekly auto check**: /api/licence-check (cron Mon 05:45 UTC) re-reads CGA pages. It never edits public facts; on a change it sets `needs_review=true` with `auto_result`. Monday run: any `needs_review` row = seal-click re-check today, update the row and the review text, set needs_review=false.
+- **Monthly (1st Monday)**: re-check every row by seal click, including Anjouan and `not_verified` rows (Duelbits seal pointed to a dead cert.cga.cw page on 16 Dec; Roobet is geo-blocked from Malta). Update `checked_at`.
+- **New review**: add the licence row before publishing. If the review text names a licence, it must match the row.
+- A revoked or missing licence is news: add a `bonus_notes` row and flag it in the next update.
+
+## Affiliate links (Sergey's ask 16 Dec 2026)
+Sergey owns the affiliate accounts; Claude only reads dashboards (view only, never change settings or accept terms).
+- **Monthly (1st Monday)**: click-test every `casino_reviews.affiliate_url` and `lib/predictions.ts` BOOKS link in Chrome: it must land on the casino with our tag. Compare our `click_events` (humans, 30 days) with the dashboard clicks where shown. A link with our clicks but 0 dashboard clicks is broken: fix it on our side same day.
+- Where to look: Stake stake.com/affiliate/campaigns (campaign partnershipbcr, code J7JXsz6z); Shuffle shuffle.com/affiliate/campaigns (Ip385RR5kF); Cloudbet affiliates.cloudbet.com (Link Generator token); Wild.io app.wildpartners.io (promo ahbkzrhtk); Duelbits affiliates.dbpartners.io (MyAffiliates, links are record.dbpartners.io/...). Roobet (affid 45633) and BC.Game (referral 4drv0s6jf) dashboards not shared yet.
+- 16 Dec 2026: the old Duelbits link go.duelbits.io/visit/?bta=37923 was dead (error page), so every Duelbits click since launch was lost. Replaced with the dbpartners.io Homepage link.
+
 ## Outreach (automated, Sergey's OK 27 Nov 2026)
 Accounts are logged in inside Sergey's Chrome (Claude in Chrome tools). All use the name
 BonusCheckr, no real name, and always disclose "I run BonusCheckr". Reddit is blocked for Claude.

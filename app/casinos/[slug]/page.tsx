@@ -16,6 +16,8 @@ import TableOfContents from "@/components/TableOfContents";
 import PromoEvidence from "@/components/PromoEvidence";
 import { extractToc } from "@/lib/toc";
 import { getBonusWatch } from "@/lib/bonus-data";
+import LicenceCheck from "@/components/LicenceCheck";
+import { getLicence } from "@/lib/licences";
 
 export async function generateStaticParams() {
   const slugs = await getAllCasinoReviewSlugs();
@@ -53,6 +55,7 @@ export default async function CasinoReviewPage({
   const review = await getCasinoReviewBySlug(slug);
   if (!review) notFound();
   const watch = await getBonusWatch(review.casinoSlug);
+  const licence = await getLicence(review.casinoSlug);
 
   const readTime = Math.max(1, Math.ceil(review.content.split(/\s+/).length / 220));
 
@@ -62,6 +65,11 @@ export default async function CasinoReviewPage({
     itemReviewed: {
       "@type": "Organization",
       name: review.casinoName,
+      // Only facts read on the regulator's own page go into schema.
+      ...(licence && licence.status !== "not_verified" && licence.licenceHolder
+        ? { legalName: licence.licenceHolder }
+        : {}),
+      ...(licence && licence.approvedDomains[0] ? { url: `https://${licence.approvedDomains[0]}` } : {}),
     },
     reviewRating: {
       "@type": "Rating",
@@ -158,6 +166,8 @@ export default async function CasinoReviewPage({
           <TermsAtGlance terms={review.termsData} />
 
           {watch && <BonusWatch watch={watch} termsChecked={review.lastUpdated} />}
+
+          {licence && <LicenceCheck licence={licence} />}
 
           <PromoEvidence casinoSlug={review.casinoSlug} casinoName={review.casinoName} />
 

@@ -81,7 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/how-we-test`,
-      lastModified: new Date('2026-12-14'),
+      lastModified: new Date('2026-12-16'),
       changeFrequency: 'monthly',
       priority: 0.6,
     },

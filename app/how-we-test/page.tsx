@@ -44,7 +44,17 @@ We score each offer out of 10. About 60% of the score is the value maths (expect
 
 Very high wagering (60x or more on the real base) is always Avoid, and 40x or more can never score above Risky in the analyser, whatever the headline says.
 
-## Step 4: we keep checking
+## Step 4: we check the licence on the regulator's own page
+
+A licence logo on a casino site proves nothing, because anyone can copy an image. So we click the licence seal on the casino's own website and read the result on the regulator's page (for example cga.cw for Curaçao, or the Anjouan validator). We note the licence number, the company that holds it, its status and the websites it covers. Every review shows this in a "Licence check" box with the date we checked.
+
+- **Confirmed** means the regulator's page shows the licence as granted or valid for that website.
+- **Listed, not fully granted** means the regulator lists it, but still shows it as under assessment.
+- **Could not confirm** means the seal did not lead to a working regulator page, or we could not reach one. We say so instead of repeating the casino's claim.
+
+Not all licences protect players equally. Curaçao now runs a public register and a complaints process. Anjouan licences are disputed by the Comoros government since October 2026, so we treat them as weak protection.
+
+## Step 5: we keep checking
 
 Offers change often. Our daily checks re-read each casino's promo page and log every move on [bonus changes](/bonus-changes). Each review shows when the promo page was last checked. A score only changes after we read the full terms again, never because of a promo banner.
 
@@ -65,7 +75,7 @@ export default function HowWeTestPage() {
     <TrustPage
       title="How we test and score bonuses"
       kicker="Method"
-      updated="Updated 14 Dec 2026"
+      updated="Updated 16 Dec 2026"
       content={content}
       breadcrumbLabel="How we test"
     />
