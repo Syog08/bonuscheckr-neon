@@ -284,6 +284,16 @@ Rules:
   answer the question better than the post itself.
 - Warm-up: Bitcointalk and Casinomeister first 3 posts have no link. Quora from answer 3.
   After warm-up, at most 1 post in 3 has a link.
+- Telegram mention (Sergey's OK 16 Dec 2026, free growth only). A Telegram link counts as the
+  post's one link, never a second link in the same post, and follows the same 1-in-3 budget.
+  Use it only when it fits the question: a post about checking a specific bonus links the bot
+  `https://t.me/BonusCheckrBot?start=out_<quora|btt>_<yyyymmdd>` (tracked in Supabase tg_events),
+  a post about "where do I hear about new/changed bonuses" links the channel t.me/BonusCheckr.
+  Same disclosure ("I run BonusCheckr, the bot is free"). Bitcointalk: no Telegram link while the
+  account is Newbie unless the thread asks for a tool or alerts; never in a signature or a new
+  thread of our own. Quora: the profile bio/credential may name the channel (one-time, set in
+  Sergey's Chrome). If a mod or user calls it spam, stop Telegram mentions on that platform and
+  tell Sergey in the next update. Log it in ops/OUTREACH.md as "yes (telegram bot|channel)".
 - Check ops/OUTREACH.md first: never answer the same thread twice, never repeat the same text.
 - Simple English, no em or en dashes. Quora's editor numbers lists itself: don't type "1.".
 - If someone replies to our post with a real question, one short polite answer is fine.

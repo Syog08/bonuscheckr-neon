@@ -50,6 +50,9 @@ export async function GET(req: NextRequest) {
       details.channel_member = member.result ?? member.description;
       botCanPost = member.result?.status === "creator" || (member.result?.status === "administrator" && member.result?.can_post_messages !== false);
     }
+    // Daily subscriber count, so growth from the site box and outreach is visible over time.
+    const count = await tg<number>("getChatMemberCount", { chat_id: CHANNEL });
+    details.subscribers = count.result ?? count.description;
   } else {
     details.bot = botToken() ? "token set, not production" : "TELEGRAM_BOT_TOKEN not set";
   }

@@ -6,6 +6,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import TLDRCallout from "@/components/TLDRCallout";
 import MarkdownRenderer from "@/components/MarkdownRenderer";
 import MidArticleCTA from "@/components/MidArticleCTA";
+import TelegramAlertsBox from "@/components/TelegramAlertsBox";
 import FAQBlock from "@/components/FAQBlock";
 import RelatedGuides from "@/components/RelatedGuides";
 import { getGuideBySlug, getAllGuideSlugs } from "@/lib/guides";
@@ -171,6 +172,8 @@ export default async function GuidePage({
               <BonusCalculator />
             </section>
           )}
+
+          <TelegramAlertsBox kind="guide" slug={guide.slug} />
 
           <CasinoPicks
             title="Our top-scored casinos right now"
