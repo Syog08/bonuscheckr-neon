@@ -33,9 +33,15 @@ telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
 | Source | Link | How it is counted |
 |---|---|---|
 | Every casino review and guide | components/TelegramAlertsBox.tsx: "Join the channel" + "Check a bonus in the bot" | Bot: start param `web_r_<slug>` (review) / `web_g_<slug>` (guide) in tg_events. Both buttons: Vercel custom event `telegram_click` (target channel/bot, placement kind:slug) |
+| Analyser result (home page) | components/TelegramAnalyserCTA.tsx under each real verdict (not the example) | Bot `start=web_analyser`; `telegram_click` placement analyser:<verdict> |
+| Exit-intent prompt | components/TelegramExitPrompt.tsx: desktop only, after 20s, mouse leaves top, once per visitor (localStorage bc_tg_seen), small corner card, no modal | `telegram_click` placement exit |
 | Site footer | t.me/BonusCheckr | Vercel `outbound_click` host t.me |
+| Directories | TGStat (added 16 Dec, category Bookmaking, English, global), Telemetrio telemetr.io/en/channel/4RuUuv (added 16 Dec; category/country set only after owner verification in Telegram) | their own stats pages |
 | Forum/Q&A posts | Bot `start=out_<quora|btt>_<yyyymmdd>` or channel, rules in PLAYBOOK "Outreach" | tg_events / none for channel |
 | Channel posts | Bot `start=p_<casino>_<yyyymmdd>` | tg_events |
+
+"Best casino channels" lists: none worth asking at 2 subscribers (lists pick by size or are paid).
+Revisit at ~300 subscribers together with the affiliate trigger; never pay for a listing.
 
 Monday review: count `telegram_click` by placement (Vercel Analytics > Events) and tg_events
 starts by param prefix (web_, out_, p_). Channel joins themselves are only visible as the
@@ -54,7 +60,12 @@ subscriber count (tg_health.details.subscribers, daily from the health cron). Ki
 4. Write the post (publisher template, start param p_<casino>_<yyyymmdd>, no affiliate links).
 5. Review as a separate pass (content-reviewer skill). FIX max 2 rounds. REJECT = skip today.
 5a. Link back: every post links the matching review (bonuscheckr.com/casinos/<slug>) or /bonus-changes, with `?utm_source=telegram&utm_medium=channel&utm_campaign=<start param>`. No affiliate links.
-6. Insert into tg_posts: status approved (or rejected with review_note), publish_after = now.
+6. Insert into tg_posts: status approved (or rejected with review_note), publish_after = now,
+   and `card` = {"casino","offer","verdict":"TAKE|ONLY IF|SKIP","score":7.0,"catch":"one line, max ~120 chars"}.
+   Card numbers and the catch must match the reviewed body exactly (reviewer checks the card too:
+   open https://bonuscheckr.com/api/telegram/card/preview?casino=..&offer=..&verdict=..&score=..&catch=..).
+   The publish cron shows /api/telegram/card/<id> above the text as a large preview, so forwards carry it.
+   No card = plain text post (fallback).
 6a. Bonus notes for the site (PLAYBOOK "Bonus data"): from tg_channel_posts since the last run (dashboard flags help), write 0 to 3 `bonus_notes` for moves a player would care about. Draft, separate review pass, then published. Our words only, no codes, source = the t.me post or casino page. If a note concerns a casino we review, add "review re-check" to the log line so the growth run re-reads the T&C.
 7. Log one line below (date, topic, review result).
 8. Monday and Thursday: 3 lines of Telegram numbers for the twice-weekly update (lead skill review).

@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 import OutboundTracker from "@/components/OutboundTracker";
 import SiteChrome from "@/components/SiteChrome";
+import TelegramExitPrompt from "@/components/TelegramExitPrompt";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -45,6 +46,7 @@ export default function RootLayout({
           <Footer />
         </SiteChrome>
         <OutboundTracker />
+        <TelegramExitPrompt />
         <Analytics />
       </body>
     </html>

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { track } from "@vercel/analytics";
+import { TG_SEEN_KEY } from "@/lib/tg-links";
 
 // Tracks clicks on affiliate (rel="sponsored") and other external links.
 // Uses one document-level listener, so no component needs to change.
@@ -24,6 +25,9 @@ export default function OutboundTracker() {
           placement: a.getAttribute("data-tg-placement") || "unknown",
           page: window.location.pathname,
         });
+        try {
+          localStorage.setItem(TG_SEEN_KEY, "click");
+        } catch {}
         return;
       }
       const isAffiliate = (a.getAttribute("rel") || "").includes("sponsored");
