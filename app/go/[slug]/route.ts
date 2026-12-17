@@ -66,6 +66,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
 
   const referer = req.headers.get("referer");
   const ua = req.headers.get("user-agent") || "";
+  // First-touch source set by middleware.ts ("google.com|/guides/x"), if the visitor has it.
+  const [firstSource, firstLanding] = (req.cookies.get("bc_src")?.value || "").split("|");
   try {
     await supabase.from("click_events").insert({
       review_slug: slug,
@@ -73,6 +75,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ slug
       source_page: pathOf(referer),
       referrer_host: hostOf(referer),
       country: req.headers.get("x-vercel-ip-country"),
+      first_source: firstSource || null,
+      first_landing: firstLanding || null,
       // Our own CTA links send a same-origin referer, so a click with no referer is a direct hit
       // (scanner, link checker or bot), not a player. referrer_host stays null for audits.
       is_bot: BOT_RE.test(ua) || !referer,
