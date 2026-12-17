@@ -273,9 +273,9 @@ BonusCheckr, no real name, and always disclose "I run BonusCheckr". Reddit is bl
 | Day | Platform | Action |
 |---|---|---|
 | Tue | Link-earning content (no posting) | 1 on-site asset other sites can cite: a dated data table from our T&C reads (e.g. wagering/time limits across crypto casinos), an embed-ready tool, or backlog #39 AI instructions page. Counts toward the 4 pages/week cap only if it is a new page |
-| Wed | Bitcointalk (Gambling discussion) | 1 reply in an active bonus thread |
+| Wed | Link-earning content (no posting) | Same as Tue (Sergey cut Bitcointalk to Fridays on 17 Dec 2026: 2 visitors from it in 30 days) |
 | Thu | Link-earning content (no posting) | Same as Tue, or a pitch draft for Sergey to send himself (backlog #41) |
-| Fri | Bitcointalk | 1 reply |
+| Fri | Bitcointalk (Gambling discussion, board=228) | 1 reply in an active bonus thread, max 1 per week |
 
 **Quora: BANNED 17 Dec 2026** ("multiple violations of Quora's spam policies"), right after answer 6, which was the first
 post with a Telegram bot link. Casinomeister dropped 4 Dec. Never post on Quora again from any account. Sergey decides on
@@ -309,6 +309,17 @@ Rules:
 - If Chrome is not reachable (Sergey's computer off), skip, log "outreach skipped", carry on.
 - Log every post in ops/OUTREACH.md: date, platform, thread URL, link yes/no, one-line topic.
 - Monday update: one line with posts this week and any replies or referral traffic.
+
+## Traffic source tracking (Sergey's ask 17 Dec 2026: "we need to track things properly")
+- **Visits by source**: Vercel Web Analytics is ON. The Vercel MCP `aggregate_pageviews` wrongly says "Web Analytics not found",
+  so read it in Sergey's Chrome: vercel.com/tadevosyansergey-4987s-projects/bonuscheckr-neon/analytics (Referrers and UTM tabs).
+  Monday run: write visitors 7d/30d and the top 5 referrers in the log. 17 Dec baseline (30d): 282 visitors, 443 views,
+  google.com 42, bing.com 30, gemini 3, brave 3, web.telegram.org 3, bitcointalk.org 2.
+- **Affiliate clicks by source**: middleware.ts stores the first-touch source (utm_source, else external referrer host, else
+  "direct") and landing path in cookie `bc_src` (30 days). /go/[slug] copies it into `click_events.first_source` and
+  `first_landing` (since 17 Dec 2026; older rows are null). Report real clicks grouped by first_source.
+- **Every link we post off-site carries UTM tags**: `?utm_source=<bitcointalk|telegram|newsletter|...>&utm_medium=<forum|social|email>&utm_campaign=<yyyymmdd>`.
+  Telegram channel posts and bot replies that link the site must use utm_source=telegram.
 
 ## Scoring (pick highest first)
 score = impact (1-5) x confidence (1-5) / effort (1-5)
