@@ -13,6 +13,8 @@ export const dynamic = "force-dynamic";
 
 const BASE = "https://app.wildpartners.io";
 const PROGRAM = "wildio";
+// Honest bot UA: the default fetch UA got a Cloudflare 403 block page on the first run (17 Dec).
+const UA = "BonusCheckrBot/1.0 (+https://bonuscheckr.com; affiliate stats)";
 const COLUMNS = ["visits_count", "registrations_count", "first_deposits_count", "first_deposits_sum", "deposits_sum", "ngr"];
 
 type Json = Record<string, unknown>;
@@ -75,12 +77,12 @@ export async function GET(req: NextRequest) {
   let body: unknown;
   try {
     const res = await fetch(`${BASE}/api/customer/v1/partner/report?${qs}`, {
-      headers: { Authorization: token, Accept: "application/json", "Content-Type": "application/json" },
+      headers: { Authorization: token, "User-Agent": UA, Accept: "application/json", "Content-Type": "application/json" },
       cache: "no-store",
     });
     const text = await res.text();
     if (!res.ok) {
-      await db.from("affiliate_sync_log").insert({ program: PROGRAM, ok: false, detail: `http ${res.status}: ${text.slice(0, 300)}` });
+      await db.from("affiliate_sync_log").insert({ program: PROGRAM, ok: false, detail: `http ${res.status} ray=${res.headers.get("cf-ray") ?? "-"} title=${(text.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "").trim().slice(0, 120)} body=${text.replace(/\s+/g, " ").slice(0, 200)}` });
       return NextResponse.json({ ok: false, status: res.status }, { status: 502 });
     }
     body = JSON.parse(text);
