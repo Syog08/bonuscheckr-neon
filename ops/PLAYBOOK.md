@@ -164,7 +164,7 @@ Three parts. Every new page and every refresh goes through all of them.
      but have no page that answers them directly. Best signal we have.
   2. **Google autocomplete** (`topic_signals`, filled Mondays 04:45 UTC by /api/topic-signals, free):
      real phrasing people type. Read rows with status 'new', set them to 'queued', 'covered' or 'skip'.
-  3. **Forum and Quora questions** seen during outreach (log the question URL in TOPICS.md).
+  3. **Forum questions** seen during outreach (Bitcointalk; Quora search can still be read, never posted to) (log the question URL in TOPICS.md).
   4. **Web search**: People Also Ask and "related searches" for the seed, plus who ranks top 10.
   5. **Volume and difficulty**, only for the top 2 or 3 picks: Semrush web app in Sergey's Chrome (Keyword Overview
      page, see budget below). If Chrome is not reachable, skip volume: GSC impressions are the demand signal.
@@ -231,7 +231,7 @@ Full website-vs-Telegram rules: ops/TELEGRAM.md "Website vs Telegram". Short ver
 | Data-led guides | Pages built from our own numbers, e.g. "Average wagering at 25 crypto casinos", "Which crypto casinos cap bonus winnings". Only when 15+ casinos have a T&C-confirmed value for the metric. Show sample size and check date. These are the pages that earn links and AI citations. | growth run (counts toward 2 to 4 pages a week) |
 | Comparison tables | "Lowest wagering crypto casino bonuses" style tables, ranked from T&C-confirmed values only, each row dated and sourced. Same 15-casino rule. | growth run |
 | Telegram channel | Verdict posts on T&C-confirmed numbers; news posts for Telegram-only promos; link each post to the matching review or /bonus-changes with UTM `?utm_source=telegram&utm_medium=channel`. No affiliate links. | Telegram run |
-| Outreach (Quora, Bitcointalk) | Quote dated numbers from our data when they answer the question ("as of 12 Dec, X shows 40x on the deposit"). Link /bonus-changes or a review only per the link rules. | growth run |
+| Outreach (Bitcointalk) | Quote dated numbers from our data when they answer the question ("as of 12 Dec, X shows 40x on the deposit"). Link /bonus-changes or a review only per the link rules. | growth run |
 | AI search | Data pages and the tracker are what ChatGPT/Perplexity quote: keep "checked on" dates and sample sizes visible in the text, not only in tables. | growth run |
 
 ### Writing a bonus note (rules for both runs)
@@ -272,18 +272,24 @@ BonusCheckr, no real name, and always disclose "I run BonusCheckr". Reddit is bl
 
 | Day | Platform | Action |
 |---|---|---|
-| Tue | Quora | 1 answer to an unanswered or weakly answered bonus question |
+| Tue | Link-earning content (no posting) | 1 on-site asset other sites can cite: a dated data table from our T&C reads (e.g. wagering/time limits across crypto casinos), an embed-ready tool, or backlog #39 AI instructions page. Counts toward the 4 pages/week cap only if it is a new page |
 | Wed | Bitcointalk (Gambling discussion) | 1 reply in an active bonus thread |
-| Thu | Quora | 1 answer (Casinomeister dropped 4 Dec 2026: mods ban self-promotional names and site mentions for new members) |
+| Thu | Link-earning content (no posting) | Same as Tue, or a pitch draft for Sergey to send himself (backlog #41) |
 | Fri | Bitcointalk | 1 reply |
+
+**Quora: BANNED 17 Dec 2026** ("multiple violations of Quora's spam policies"), right after answer 6, which was the first
+post with a Telegram bot link. Casinomeister dropped 4 Dec. Never post on Quora again from any account. Sergey decides on
+an appeal (draft in ops/OUTREACH.md); even if it is lifted, no posting until Sergey says so.
 
 Rules:
 - Max 1 post per day in total, max 2 per platform per week. No weekend posts (no run). Quality over volume.
 - Real help first: maths, worked numbers, the exact rule to check. No hype, no "best casino" pitches,
   no affiliate (/go/) links ever. Links only to our free guides or tools, and only when they
   answer the question better than the post itself.
-- Warm-up: Bitcointalk and Casinomeister first 3 posts have no link. Quora from answer 3.
+- Warm-up: Bitcointalk first 3 posts have no link (done 9 Dec).
   After warm-up, at most 1 post in 3 has a link.
+- **Telegram links in forum posts are PAUSED (17 Dec 2026, after the Quora ban).** Do not post the bot or channel link
+  on any forum until Sergey re-approves. The rule below is kept for reference only.
 - Telegram mention (Sergey's OK 16 Dec 2026, free growth only). A Telegram link counts as the
   post's one link, never a second link in the same post, and follows the same 1-in-3 budget.
   Use it only when it fits the question: a post about checking a specific bonus links the bot

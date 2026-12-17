@@ -37,7 +37,7 @@ telegram-content-reviewer (gate), telegram-bot-owner (bot). Read them first.
 | Exit-intent prompt | components/TelegramExitPrompt.tsx: desktop only, after 20s, mouse leaves top, once per visitor (localStorage bc_tg_seen), small corner card, no modal | `telegram_click` placement exit |
 | Site footer | t.me/BonusCheckr | Vercel `outbound_click` host t.me |
 | Directories | TGStat (added 16 Dec, category Bookmaking, English, global), Telemetrio telemetr.io/en/channel/4RuUuv (added 16 Dec; category/country set only after owner verification in Telegram) | their own stats pages |
-| Forum/Q&A posts | Bot `start=out_<quora|btt>_<yyyymmdd>` or channel, rules in PLAYBOOK "Outreach" | tg_events / none for channel |
+| Forum posts | PAUSED 17 Dec 2026 (Quora banned the account after the first bot link). Was: bot `start=out_btt_<yyyymmdd>` or channel, rules in PLAYBOOK "Outreach" | tg_events / none for channel |
 | Channel posts | Bot `start=p_<casino>_<yyyymmdd>` | tg_events |
 
 "Best casino channels" lists: none worth asking at 2 subscribers (lists pick by size or are paid).

@@ -21,6 +21,15 @@ Rules live in ops/PLAYBOOK.md ("Outreach"). One row per post. Newest at the bott
 | Platform | Account | Status | Warm-up posts done |
 |---|---|---|---|
 | Bitcointalk | bonuscheckr | active, Newbie (logged out 2, 9, 11 and 16 Dec; Sergey logged back in 16 Dec 11:29 Malta) | 3 of 3 done. Post 4 (11 Dec) had the first link, post 5 (16 Dec) no link, so next link earliest post 7 |
-| Quora | Bonuscheckr | active, credential set | 6 done (answer 3 link to guide, answer 6 on 17 Dec link to Telegram bot; next link allowed at answer 9) |
+| Quora | Bonuscheckr | BANNED 17 Dec 2026 10:06 Malta ("linked to multiple violations of Quora's spam policies"), about 1 hour after answer 6 (first Telegram bot link). 6 answers, 2 with links. No more Quora posts. Appeal is Sergey's call (draft below) | n/a |
 | Casinomeister | BonusCheckr | approved 27 Nov 2026. Privacy locked (no online status, no birthday, identities members only, country anonymous). Disclosure in profile: Occupation "I run BonusCheckr...", Webmastered websites bonuscheckr.com. Signature not allowed yet for new members: disclose in posts when relevant. | DROPPED 4 Dec. Mods (Nate, maxd) said the username and intro were self-promotional; asked for a neutral name. We replied: rename to TermsReader, post may be edited/removed, no promotion. No more Casinomeister posts. Bitcointalk 3/3 on Wed 9 Dec |
 | Reddit | n/a | blocked for Claude | n/a |
+
+## Quora appeal draft (17 Dec 2026, for Sergey to send himself, not sent by Claude)
+Hello Quora team,
+
+My account Bonuscheckr was banned today for spam. I run BonusCheckr, a small site that explains casino bonus terms (wagering, time limits, max bet rules). Over three weeks I wrote 6 answers, each one written for the question, with worked numbers, and each one said openly that I run the site. Only 2 of the 6 had a link: one to a free guide and one to a free tool.
+
+I understand that a new account linking to its own site and a Telegram bot can look like spam. That was not my intent, and I am happy to follow stricter rules: no links to my own site or tools in answers, links only in my profile. If you see it differently, could you tell me which answers broke the policy so I can learn from it?
+
+Thank you for reviewing.
