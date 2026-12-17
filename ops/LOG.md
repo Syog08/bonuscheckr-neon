@@ -150,3 +150,4 @@
 - Other threads shipped since yesterday: licence check box on reviews (#93, also fixed the dead Duelbits affiliate link), Wild Partners stats pull (#94, #97), Telegram alerts box and verdict cards (#95, #96).
 - Outreach: Quora answer 6 (link: Telegram bot, tracked start=out_quora_20261217) on unanswered "How should I compare crypto casino bonuses before claiming one?". First Telegram mention per the 16 Dec rule.
 - Next: Fri Bitcointalk (no link). Mon 21 Dec weekly run, #42 PMI pull. Duelbits: re-check promo pages, then rewrite the review if the welcome offer is still gone.
+- Update 17 Dec 09:10 UTC: Quora banned the Bonuscheckr account for spam (email 10:06 Malta), about an hour after answer 6, the first post with a Telegram bot link. Quora removed from the schedule for good; Tue and Thu slots are now link-earning content on our own site (no posting). Telegram links in all forum posts paused until Sergey re-approves. Appeal draft for Sergey in OUTREACH.md.
