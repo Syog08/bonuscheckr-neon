@@ -151,3 +151,10 @@
 - Outreach: Quora answer 6 (link: Telegram bot, tracked start=out_quora_20261217) on unanswered "How should I compare crypto casino bonuses before claiming one?". First Telegram mention per the 16 Dec rule.
 - Next: Fri Bitcointalk (no link). Mon 21 Dec weekly run, #42 PMI pull. Duelbits: re-check promo pages, then rewrite the review if the welcome offer is still gone.
 - Update 17 Dec 09:10 UTC: Quora banned the Bonuscheckr account for spam (email 10:06 Malta), about an hour after answer 6, the first post with a Telegram bot link. Quora removed from the schedule for good; Tue and Thu slots are now link-earning content on our own site (no posting). Telegram links in all forum posts paused until Sergey re-approves. Appeal draft for Sergey in OUTREACH.md.
+
+## Day 17, Fri 18 Dec 2026
+- Data: heartbeat 17 Dec ok. GSC newest 16 Dec. 7d: 11 clicks / 1,781 impr / pos 14.2. 28d: 20 clicks / 5,222 impr / pos 19.1 (prev 28d 27). Recovery continues; the 28d alarm is close to clearing.
+- Affiliate clicks: 0 human in the last 24h (35 logged, all no-referer bots). Checked the new source tracking on prod: test click id 269 logged referrer, source_page, first_source and first_landing correctly (marked is_bot). Low traffic, not a bug.
+- Did: #36. DB meta title/description for the wagering and sticky guides now match lib/seo-overrides.ts (no visible change).
+- Outreach skipped: Bitcointalk logged out again ("Welcome, Guest"), fifth time. Told Sergey.
+- Next: Mon 21 Dec weekly run (agents, Stake referrals, AI visibility, Vercel Analytics referrers, clicks by first_source, #42 PMI pull). Duelbits promo re-check. 23 Dec core-update recheck.

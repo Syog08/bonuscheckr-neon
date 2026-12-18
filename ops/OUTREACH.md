@@ -20,7 +20,7 @@ Rules live in ops/PLAYBOOK.md ("Outreach"). One row per post. Newest at the bott
 ## Account status
 | Platform | Account | Status | Warm-up posts done |
 |---|---|---|---|
-| Bitcointalk | bonuscheckr | active, Newbie, Fridays only since 17 Dec (2 visitors in 30 days). Logged out 2, 9, 11, 16 Dec | 3 of 3 done. Post 4 (11 Dec) had the first link, post 5 (16 Dec) no link, so next link earliest post 7 |
+| Bitcointalk | bonuscheckr | active, Newbie, Fridays only since 17 Dec (2 visitors in 30 days). Logged out 2, 9, 11, 16, 18 Dec (18 Dec post skipped) | 3 of 3 done. Post 4 (11 Dec) had the first link, post 5 (16 Dec) no link, so next link earliest post 7 |
 | Quora | Bonuscheckr | BANNED 17 Dec 2026 10:06 Malta ("linked to multiple violations of Quora's spam policies"), about 1 hour after answer 6 (first Telegram bot link). 6 answers, 2 with links. No more Quora posts. Appeal is Sergey's call (draft below) | n/a |
 | Casinomeister | BonusCheckr | approved 27 Nov 2026. Privacy locked (no online status, no birthday, identities members only, country anonymous). Disclosure in profile: Occupation "I run BonusCheckr...", Webmastered websites bonuscheckr.com. Signature not allowed yet for new members: disclose in posts when relevant. | DROPPED 4 Dec. Mods (Nate, maxd) said the username and intro were self-promotional; asked for a neutral name. We replied: rename to TermsReader, post may be edited/removed, no promotion. No more Casinomeister posts. Bitcointalk 3/3 on Wed 9 Dec |
 | Reddit | n/a | blocked for Claude | n/a |
