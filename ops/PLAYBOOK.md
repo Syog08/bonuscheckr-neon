@@ -315,6 +315,15 @@ Rules:
   so read it in Sergey's Chrome: vercel.com/tadevosyansergey-4987s-projects/bonuscheckr-neon/analytics (Referrers and UTM tabs).
   Monday run: write visitors 7d/30d and the top 5 referrers in the log. 17 Dec baseline (30d): 282 visitors, 443 views,
   google.com 42, bing.com 30, gemini 3, brave 3, web.telegram.org 3, bitcointalk.org 2.
+- **Business dashboard (Sergey's ask 19 Dec 2026)**: https://claude.ai/artifact/D2nNKUFg7N8LuykUL34kht reads Supabase live.
+  Two inputs need Chrome reads, or its tiles go stale:
+  - Every daily run: read Vercel Analytics "Last 7 Days" (`.../analytics?period=7d`) and upsert `site_daily`
+    (day = today, period_days = 7, visitors, pageviews, bounce_rate, change_visitors_pct, change_pageviews_pct,
+    top_referrers and top_pages as `[{"name","v"}]`). Mondays also a period_days = 30 row.
+  - Mondays: read registrations and first deposits per program from each affiliate dashboard (view only) and upsert
+    `affiliate_stats` (program = review slug prefix: stake, shuffle, cloudbet, wildio, duelbits, roobet, bcgame; day,
+    registrations, first_deposits, raw.period = what the dashboard window was). One row per day where the dashboard
+    shows days, else one row on the read date with the week's total. A logged-out dashboard: skip it, note it in LOG.md.
 - **Affiliate clicks by source**: middleware.ts stores the first-touch source (utm_source, else external referrer host, else
   "direct") and landing path in cookie `bc_src` (30 days). /go/[slug] copies it into `click_events.first_source` and
   `first_landing` (since 17 Dec 2026; older rows are null). Report real clicks grouped by first_source.
